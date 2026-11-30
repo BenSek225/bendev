@@ -1,5 +1,27 @@
 import { NextResponse } from 'next/server'
-import { budgets, projectTypes, timelines } from '@/data/services'
+import { dictionaries } from '@/i18n/dictionaries'
+
+const { fr, en } = dictionaries
+const projectTypes = [...fr.form.projectTypes, ...en.form.projectTypes]
+const budgets = [...fr.form.budgets, ...en.form.budgets]
+const timelines = [...fr.form.timelines, ...en.form.timelines]
+
+const errors = {
+  fr: {
+    tooMany: 'Trop de demandes, réessayez dans quelques minutes.',
+    invalid: 'Requête invalide.',
+    missing: 'Merci de renseigner votre nom, un e-mail valide et quelques mots sur votre projet.',
+    disabled: 'Le formulaire n’est pas encore activé. Écrivez-moi directement par e-mail ou WhatsApp.',
+    failed: 'L’envoi a échoué. Réessayez ou écrivez-moi sur WhatsApp.',
+  },
+  en: {
+    tooMany: 'Too many requests, please try again in a few minutes.',
+    invalid: 'Invalid request.',
+    missing: 'Please enter your name, a valid email and a few words about your project.',
+    disabled: 'The form is not active yet. Please email me or message me on WhatsApp.',
+    failed: 'Sending failed. Please try again or message me on WhatsApp.',
+  },
+}
 
 /**
  * Envoi du formulaire de contact par e-mail via Resend (https://resend.com).
@@ -23,18 +45,20 @@ function rateLimited(ip: string) {
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
 const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
-const oneOf = <T extends readonly string[]>(value: string, list: T) => (list as readonly string[]).includes(value) ? value : ''
+const oneOf = (value: string, list: readonly string[]) => (list.includes(value) ? value : '')
 
 export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  if (rateLimited(ip)) return NextResponse.json({ error: 'Trop de demandes, réessayez dans quelques minutes.' }, { status: 429 })
+  const lang = request.headers.get('accept-language')?.toLowerCase().startsWith('en') ? 'en' : 'fr'
+  if (rateLimited(ip)) return NextResponse.json({ error: errors[lang].tooMany }, { status: 429 })
 
   let body: Record<string, unknown>
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json({ error: 'Requête invalide.' }, { status: 400 })
+    return NextResponse.json({ error: errors[lang].invalid }, { status: 400 })
   }
+  const msg = errors[body.locale === 'en' ? 'en' : 'fr']
 
   // champ invisible : seuls les robots le remplissent
   if (clean(body.website, 200)) return NextResponse.json({ ok: true })
@@ -47,17 +71,17 @@ export async function POST(request: Request) {
   const timeline = oneOf(clean(body.timeline, 60), timelines)
 
   if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
-    return NextResponse.json({ error: 'Merci de renseigner votre nom, un e-mail valide et quelques mots sur votre projet.' }, { status: 400 })
+    return NextResponse.json({ error: msg.missing }, { status: 400 })
   }
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL
   const from = process.env.CONTACT_FROM_EMAIL
   if (!apiKey || !to || !from) {
-    return NextResponse.json({ error: 'Le formulaire n’est pas encore activé. Écrivez-moi directement par e-mail ou WhatsApp.' }, { status: 503 })
+    return NextResponse.json({ error: msg.disabled }, { status: 503 })
   }
 
-  const rows = [['Nom', name], ['E-mail', email], ['Type de projet', projectType || '—'], ['Budget', budget || '—'], ['Délai', timeline || '—']]
+  const rows = [['Nom', name], ['E-mail', email], ['Type de projet', projectType || '—'], ['Budget', budget || '—'], ['Délai', timeline || '—'], ['Langue', body.locale === 'en' ? 'Anglais' : 'Français']]
   const html = `<h2 style="font-family:Georgia,serif">Nouvelle demande depuis bendev.site</h2>
 <table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#888">${k}</td><td><strong>${escapeHtml(v)}</strong></td></tr>`).join('')}</table>
 <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;border-left:3px solid #E6572A;padding-left:12px">${escapeHtml(message)}</p>`
@@ -77,7 +101,7 @@ export async function POST(request: Request) {
 
   if (!response.ok) {
     console.error('Resend error', response.status, await response.text())
-    return NextResponse.json({ error: 'L’envoi a échoué. Réessayez ou écrivez-moi sur WhatsApp.' }, { status: 502 })
+    return NextResponse.json({ error: msg.failed }, { status: 502 })
   }
   return NextResponse.json({ ok: true })
 }

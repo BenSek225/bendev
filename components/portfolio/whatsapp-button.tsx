@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { siteContact } from '@/data/site'
+import { stripLocale } from '@/i18n/config'
+import { useDict } from '@/i18n/provider'
 
 function WhatsAppIcon() {
   return (
@@ -16,19 +18,20 @@ function WhatsAppIcon() {
 /** Appears once the visitor scrolls past the first screen. */
 export function WhatsAppButton() {
   const pathname = usePathname()
+  const t = useDict().whatsapp
   const { scrollY } = useScroll()
   const [visible, setVisible] = useState(false)
   useMotionValueEvent(scrollY, 'change', (y) => setVisible(y > 500))
-  const show = visible && pathname !== '/contact'
+  const show = visible && stripLocale(pathname || '/') !== '/contact'
 
   return (
     <AnimatePresence>
       {show && (
         <motion.a
-          href={`${siteContact.whatsapp}?text=${encodeURIComponent('Bonjour Ben, je vous contacte depuis votre portfolio.')}`}
+          href={`${siteContact.whatsapp}?text=${encodeURIComponent(t.prefill)}`}
           target="_blank"
           rel="noreferrer"
-          aria-label="Discuter sur WhatsApp"
+          aria-label={t.aria}
           initial={{ scale: 0, opacity: 0, rotate: -45 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           exit={{ scale: 0, opacity: 0 }}
@@ -37,7 +40,7 @@ export function WhatsAppButton() {
         >
           <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping rounded-full bg-accent opacity-30 [animation-duration:2.4s]" />
           <WhatsAppIcon />
-          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-mono text-label uppercase transition-all duration-500 group-hover:max-w-[160px] md:inline">Discutons</span>
+          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-mono text-label uppercase transition-all duration-500 group-hover:max-w-[160px] md:inline">{t.label}</span>
         </motion.a>
       )}
     </AnimatePresence>

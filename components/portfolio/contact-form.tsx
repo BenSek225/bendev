@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, Loader2 } from 'lucide-react'
 import { useState } from 'react'
-import { budgets, projectTypes, timelines } from '@/data/services'
+import { useDict, useLocale } from '@/i18n/provider'
 import { siteContact } from '@/data/site'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -41,6 +41,9 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 const inputClass = 'mt-3 w-full border-b border-white/15 bg-transparent pb-3 text-lg text-text-primary outline-none placeholder:text-tertiary'
 
 export function ContactForm() {
+  const t = useDict()
+  const f = t.form
+  const locale = useLocale()
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
   const [projectType, setProjectType] = useState('')
@@ -56,13 +59,13 @@ export function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(form.entries()), projectType, budget, timeline }),
+        body: JSON.stringify({ ...Object.fromEntries(form.entries()), projectType, budget, timeline, locale }),
       })
       const data = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(data.error || 'L’envoi a échoué.')
+      if (!response.ok) throw new Error(data.error || f.genericError)
       setStatus('sent')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'L’envoi a échoué.')
+      setError(err instanceof Error ? err.message : f.genericError)
       setStatus('error')
     }
   }
@@ -75,28 +78,28 @@ export function ContactForm() {
             <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.1 }} className="grid size-16 place-items-center rounded-full bg-accent text-primary">
               <Check aria-hidden="true" size={28} />
             </motion.span>
-            <h3 className="font-serif text-4xl">Message bien reçu.</h3>
-            <p className="max-w-md leading-relaxed text-secondary">Merci ! Je vous réponds sous 24 à 48 heures. Pour aller plus vite, vous pouvez aussi m’écrire sur WhatsApp.</p>
-            <a href={siteContact.whatsapp} target="_blank" rel="noreferrer" className="link-underline font-mono text-nav uppercase text-accent">Continuer sur WhatsApp</a>
+            <h3 className="font-serif text-4xl">{f.sentTitle}</h3>
+            <p className="max-w-md leading-relaxed text-secondary">{f.sentText}</p>
+            <a href={`${siteContact.whatsapp}?text=${encodeURIComponent(t.whatsapp.prefill)}`} target="_blank" rel="noreferrer" className="link-underline font-mono text-nav uppercase text-accent">{f.continueWhatsapp}</a>
           </motion.div>
         ) : (
           <motion.form key="form" exit={{ opacity: 0, y: -20 }} onSubmit={onSubmit} className="flex flex-col gap-10" noValidate={false}>
             <div className="grid gap-10 md:grid-cols-2">
-              <Field label="Votre nom" id="name"><input id="name" name="name" required minLength={2} maxLength={120} autoComplete="name" placeholder="Aya Koné" className={inputClass} /></Field>
-              <Field label="Votre e-mail" id="email"><input id="email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder="vous@entreprise.com" className={inputClass} /></Field>
+              <Field label={f.name} id="name"><input id="name" name="name" required minLength={2} maxLength={120} autoComplete="name" placeholder={f.namePlaceholder} className={inputClass} /></Field>
+              <Field label={f.email} id="email"><input id="email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder={f.emailPlaceholder} className={inputClass} /></Field>
             </div>
-            <ChoiceGroup legend="Type de projet" name="projectType" options={projectTypes} value={projectType} onChange={setProjectType} />
-            <ChoiceGroup legend="Budget indicatif (facultatif)" name="budget" options={budgets} value={budget} onChange={setBudget} />
-            <ChoiceGroup legend="Délai souhaité" name="timeline" options={timelines} value={timeline} onChange={setTimeline} />
-            <Field label="Votre projet" id="message"><textarea id="message" name="message" required minLength={10} maxLength={5000} rows={4} placeholder="Quelques mots sur votre idée, vos objectifs, ce qui existe déjà…" className={`${inputClass} resize-none`} /></Field>
+            <ChoiceGroup legend={f.projectType} name="projectType" options={f.projectTypes} value={projectType} onChange={setProjectType} />
+            <ChoiceGroup legend={f.budget} name="budget" options={f.budgets} value={budget} onChange={setBudget} />
+            <ChoiceGroup legend={f.timeline} name="timeline" options={f.timelines} value={timeline} onChange={setTimeline} />
+            <Field label={f.message} id="message"><textarea id="message" name="message" required minLength={10} maxLength={5000} rows={4} placeholder={f.messagePlaceholder} className={`${inputClass} resize-none`} /></Field>
             {/* champ piège pour les robots, invisible pour les humains */}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden"><label>Site web<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden"><label>{f.honeypot}<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
 
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <button type="submit" disabled={status === 'sending'} className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-5 font-mono text-nav uppercase text-primary transition-all duration-300 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-[0_14px_40px_rgba(230,87,42,0.35)] disabled:opacity-60">
-                {status === 'sending' ? <><Loader2 aria-hidden="true" size={18} className="animate-spin" /> Envoi…</> : <>Envoyer ma demande <ArrowUpRight aria-hidden="true" size={18} className="transition-transform duration-300 group-hover:rotate-45" /></>}
+                {status === 'sending' ? <><Loader2 aria-hidden="true" size={18} className="animate-spin" /> {f.sending}</> : <>{f.submit} <ArrowUpRight aria-hidden="true" size={18} className="transition-transform duration-300 group-hover:rotate-45" /></>}
               </button>
-              <p className="max-w-xs text-sm text-tertiary">Réponse sous 24 à 48 h. Vos informations servent uniquement à vous répondre.</p>
+              <p className="max-w-xs text-sm text-tertiary">{f.note}</p>
             </div>
             <AnimatePresence>
               {status === 'error' && (

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useInView } from 'framer-motion'
 import { MagneticButton } from '@/components/portfolio/ambient-effects'

@@ -1,3 +1,6 @@
+import type { Locale } from '@/i18n/config'
+import { projectsEn } from './projects.en'
+
 export interface Project {
   slug: string
   title: string
@@ -27,6 +30,8 @@ export interface Project {
   gallery?: { src: string; alt: string }[]
   cover?: string
   personalizations?: 'editorial' | 'entrepreneur' | 'dual-interface' | 'qr-focus'
+  /** Projet vendu à un tiers */
+  sold?: boolean
 }
 
 export const projects: Record<string, Project> = {
@@ -418,7 +423,7 @@ export const projects: Record<string, Project> = {
     details: {
       duration: '6-7 mois (développement intensif, MVP production-ready)',
       client: 'Agro4Life',
-      siteUrl: 'https://agro4life-web.vercel.app',
+      siteUrl: 'agro4life-web.vercel.app',
     },
     technologies: [
       'Next.js 16.0.7 (App Router)',
@@ -502,7 +507,7 @@ export const projects: Record<string, Project> = {
     details: {
       duration: '2 mois',
       client: 'Projet personnel (Impact social)',
-      siteUrl: 'https://repertoire-plus.firebaseapp.com',
+      siteUrl: 'repertoire-plus.firebaseapp.com',
     },
     technologies: [
       'React 18',
@@ -614,17 +619,49 @@ export const projects: Record<string, Project> = {
     ],
     cover: '/portfolio/cover-oba.webp',
     personalizations: 'dual-interface',
+    sold: true,
   },
 }
 
-export function getProject(slug: string): Project | null {
-  return projects[slug] || null
+const baseProjects = projects
+
+/** Retourne le projet dans la langue demandée (le français est la source). */
+export function localizeProject(project: Project, locale: Locale): Project {
+  if (locale === 'fr') return project
+  const t = projectsEn[project.slug]
+  if (!t) return project
+  return {
+    ...project,
+    teaser: t.teaser,
+    badge: t.badge,
+    shortDescription: t.shortDescription,
+    role: t.role ?? project.role,
+    about: t.about,
+    features: t.features,
+    challenges: t.challenges,
+    stats: project.stats?.map((stat, i) => ({ ...stat, label: t.stats?.[i] ?? stat.label })),
+    details: { ...project.details, duration: t.details.duration, client: t.details.client },
+    gallery: project.gallery?.map((img, i) => ({ ...img, alt: t.galleryAlts?.[i] ?? img.alt })),
+  }
 }
 
-export const projectList: Project[] = Object.values(projects)
+export function getProject(slug: string, locale: Locale = 'fr'): Project | null {
+  const project = baseProjects[slug]
+  return project ? localizeProject(project, locale) : null
+}
+
+export const projectList: Project[] = Object.values(baseProjects)
+
+export function getProjectList(locale: Locale = 'fr'): Project[] {
+  return projectList.map((p) => localizeProject(p, locale))
+}
+
+export function getFeaturedProjects(locale: Locale = 'fr'): Project[] {
+  return getProjectList(locale).filter((project) => project.featured)
+}
 
 export const featuredProjects: Project[] = projectList.filter((project) => project.featured)
 
 export function getAllProjectSlugs(): string[] {
-  return Object.keys(projects)
+  return Object.keys(baseProjects)
 }

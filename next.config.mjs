@@ -27,6 +27,22 @@ const nextConfig = {
       ],
     }]
   },
+  // Version anglaise sous /en, version française sans préfixe (URLs historiques conservées).
+  // Les pages françaises sont servies en interne depuis /fr/...
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/fr' },
+        { source: '/:path((?!en(?:/|$)|fr(?:/|$)|api(?:/|$)|_next(?:/|$)|_vercel(?:/|$))[^.]+)', destination: '/fr/:path' },
+      ],
+    }
+  },
+  async redirects() {
+    return [
+      { source: '/fr', destination: '/', permanent: true },
+      { source: '/fr/:path*', destination: '/:path*', permanent: true },
+    ]
+  },
   // Optimisations de performance
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],

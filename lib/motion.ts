@@ -15,10 +15,3 @@ export const reducedMotion = { hidden: { opacity: 0 }, visible: { opacity: 1, tr
 
 export type MotionVariant = typeof fadeUp
 
-export const navLinks = [
-  { label: 'Accueil', href: '/' },
-  { label: 'À propos', href: '/about' },
-  { label: 'Compétences', href: '/skills' },
-  { label: 'Projets', href: '/projects' },
-  { label: 'Contact', href: '/contact' },
-]

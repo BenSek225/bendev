@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/i18n/link'
+import { useDict, useLocale } from '@/i18n/provider'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowLink, Badge, CTAButton, SectionLabel, StatCounter } from '@/components/portfolio/primitives'
@@ -14,18 +15,16 @@ import { Marquee } from '@/components/portfolio/marquee'
 import { HorizontalProjects } from '@/components/portfolio/horizontal-projects'
 import { ServicesSection } from '@/components/portfolio/services-section'
 import { ProcessSection } from '@/components/portfolio/process-section'
-import { featuredProjects } from '@/data/projects'
+import { getFeaturedProjects } from '@/data/projects'
 import { siteContact, siteStats } from '@/data/site'
 
 
-const expertise = [
-  'Développement Web', 
-  'Applications Mobiles', 
-  'UI / UX Design', 
-  'Optimisation & SEO'
-]
+const wordCount = (text: string) => text.split(' ').length
 
-export default function Page() {
+export function HomePage() {
+  const t = useDict()
+  const locale = useLocale()
+  const h = t.home
   const ready = useIntroReady()
   const reduce = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
@@ -50,31 +49,31 @@ export default function Page() {
           >
             <div className="availability-rail absolute left-0 top-1/2 hidden -translate-y-1/2 md:flex">
               <span className="availability-dot" />
-              <span>Disponible pour de nouveaux projets</span>
+              <span>{t.common.available}</span>
             </div>
             
             <motion.p variants={staggerItem} className="font-mono text-label uppercase text-secondary">
-              Développeur Web &amp; Mobile Fullstack
+              {h.eyebrow}
             </motion.p>
             
             <motion.h1 variants={staggerItem} className="max-w-[760px] font-serif text-[clamp(2.5rem,5.6vw,5rem)] font-medium leading-[1.08] text-balance">
-              <RevealWords trigger="mount" text="Je conçois" delay={0.15} />
+              <RevealWords trigger="mount" text={h.h1[0]} delay={0.15} />
               <br className="hidden lg:block" />{' '}
-              <RevealWords trigger="mount" text="des solutions digitales" delay={0.15} startIndex={2} />
+              <RevealWords trigger="mount" text={h.h1[1]} delay={0.15} startIndex={wordCount(h.h1[0])} />
               <br className="hidden lg:block" />{' '}
               <em className="relative inline-block text-accent">
-                <RevealWords trigger="mount" text="performantes." delay={0.15} startIndex={5} />
+                <RevealWords trigger="mount" text={h.h1[2]} delay={0.15} startIndex={wordCount(h.h1[0]) + wordCount(h.h1[1])} />
                 <DrawUnderline play={ready} delay={0.95} />
               </em>
             </motion.h1>
             
             <motion.p variants={fadeUpDelay(0.1)} className="max-w-[540px] text-base leading-relaxed text-secondary md:text-body-lg">
-              Sites e-commerce avec Mobile Money, applications mobiles, outils métier : je prends votre idée et je la livre en production, de la maquette au déploiement.
+              {h.subtitle}
             </motion.p>
             
             <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-6">
-              <CTAButton label="Démarrer un projet" href="/contact#formulaire" />
-              <Link href="/projects" className="link-underline font-mono text-nav uppercase text-secondary hover:text-text-primary">Voir mes projets</Link>
+              <CTAButton label={h.ctaStart} href="/contact#formulaire" />
+              <Link href="/projects" className="link-underline font-mono text-nav uppercase text-secondary hover:text-text-primary">{h.ctaProjects}</Link>
             </motion.div>
             
             <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-3">
@@ -100,7 +99,7 @@ export default function Page() {
             <motion.div style={{ y: portraitY }} className="relative z-10 h-full w-full">
               <Image 
                 src="/portfolio/portrait.webp" 
-                alt="Portrait de Bienvenu Y. Sekongo" 
+                alt={t.meta.portraitAlt} 
                 width={720} 
                 height={900} 
                 sizes="(min-width: 1024px) 42vw, 560px"
@@ -111,14 +110,14 @@ export default function Page() {
             
             <div className="absolute bottom-20 right-0 z-20 bg-elevated/80 p-5 backdrop-blur-sm">
               <p className="font-serif text-xl">Y. Bienvenu Sekongo</p>
-              <p className="mt-2 font-mono text-label uppercase text-accent">Développeur full-stack</p>
+              <p className="mt-2 font-mono text-label uppercase text-accent">{h.cardRole}</p>
               <p className="mt-2 font-mono text-label text-secondary">
-                Basé à Abidjan,<br />Côte d&apos;Ivoire
+                {t.common.basedIn}
               </p>
             </div>
             
             <div className="absolute bottom-5 right-0 z-20 flex items-center gap-3 font-mono text-label uppercase text-secondary">
-              <span>Scroll</span>
+              <span>{t.common.scroll}</span>
               <motion.span 
                 className="h-px w-6 origin-left bg-secondary" 
                 animate={{ scaleX: [1, 1.3, 1] }} 
@@ -133,7 +132,7 @@ export default function Page() {
 
       <section id="a-propos" className="section-spacing-sm bg-primary">
         <div className="container-portfolio">
-          <SectionLabel index="01">À propos</SectionLabel>
+          <SectionLabel index="01">{h.aboutLabel}</SectionLabel>
           
           <motion.div 
             variants={staggerContainer} 
@@ -146,7 +145,7 @@ export default function Page() {
               <ImageReveal className="aspect-[4/5] w-full lg:max-w-[340px]">
                 <Image 
                   src="/portfolio/contact.webp" 
-                  alt="Architecture et silhouette dans un espace sombre" 
+                  alt={h.aboutImageAlt} 
                   width={560} 
                   height={700} 
                   sizes="(min-width: 1024px) 340px, 100vw"
@@ -157,29 +156,29 @@ export default function Page() {
             
             <motion.div variants={staggerItem} className="flex flex-col items-start gap-7">            
               <h2 className="font-serif text-h2-sm md:text-h2 text-balance">
-                <RevealWords text="Je transforme vos idées en solutions" />{' '}
-                <em className="text-accent"><RevealWords text="simples et puissantes." startIndex={6} /></em>
+                <RevealWords text={h.aboutTitle[0]} />{' '}
+                <em className="text-accent"><RevealWords text={h.aboutTitle[1]} startIndex={wordCount(h.aboutTitle[0])} /></em>
               </h2>
               
               <motion.p variants={fadeUpDelay(0.1)} className="max-w-[440px] leading-relaxed text-secondary">
-                Avec une approche design simple et épurée, j&apos;interviens sur des projets web & mobile, de la conception à la mise en production.
+                {h.aboutText}
               </motion.p>
               
-              <ArrowLink label="En savoir plus" href="/about" />
+              <ArrowLink label={h.more} href="/about" />
             </motion.div>
             
             <motion.div variants={staggerItem} className="border-l border-white/10 pl-6 lg:pl-12">
-              <p className="mb-7 font-mono text-label uppercase text-accent">Chiffres clés</p>
+              <p className="mb-7 font-mono text-label uppercase text-accent">{h.keyFigures}</p>
               
               <div className="grid grid-cols-3 gap-4 border-b border-white/10 pb-8">
-                <StatCounter target={siteStats.projects} suffix="+" label="Projets réalisés" compact />
-                <StatCounter target={siteStats.clients} suffix="+" label="Clients satisfaits" compact />
-                <StatCounter target={siteStats.experience} suffix="+" label="Années d'expérience" compact />
+                <StatCounter target={siteStats.projects} suffix="+" label={h.stats.projects} compact />
+                <StatCounter target={siteStats.clients} suffix="+" label={h.stats.clients} compact />
+                <StatCounter target={siteStats.experience} suffix="+" label={h.stats.years} compact />
               </div>
               
               <div className="pt-8">
-                <p className="mb-2 font-mono text-label uppercase text-accent">Expertises</p>
-                {expertise.map(item => (
+                <p className="mb-2 font-mono text-label uppercase text-accent">{h.expertiseLabel}</p>
+                {h.expertise.map(item => (
                   <ArrowLink key={item} label={item} href="/skills" />
                 ))}
               </div>
@@ -191,7 +190,7 @@ export default function Page() {
       <ServicesSection />
 
       <div id="projets">
-        <HorizontalProjects projects={featuredProjects} />
+        <HorizontalProjects projects={getFeaturedProjects(locale)} />
       </div>
 
       <ProcessSection />
@@ -199,7 +198,7 @@ export default function Page() {
       <section id="contact" className="contact-section relative overflow-hidden section-spacing-sm">
         <Image 
           src="/portfolio/contact.webp" 
-          alt="Couloir architectural éclairé par une lumière orange" 
+          alt={h.contactImageAlt} 
           fill 
           className="object-cover opacity-25" 
           sizes="100vw" 
@@ -208,12 +207,12 @@ export default function Page() {
         
         <div className="container-portfolio relative z-10 grid gap-14 lg:grid-cols-[1.5fr_0.8fr]">
           <div>
-            <SectionLabel index="05">Contact</SectionLabel>
+            <SectionLabel index="05">{h.contactLabel}</SectionLabel>
             
             <h2 className="mt-10 max-w-2xl font-serif text-h2-sm md:text-h2 text-balance">
-              <RevealWords text="Un projet en tête ?" />
+              <RevealWords text={h.contactTitle[0]} />
               <br />
-              <em className="text-accent"><RevealWords text="Discutons-en." startIndex={4} /></em>
+              <em className="text-accent"><RevealWords text={h.contactTitle[1]} startIndex={wordCount(h.contactTitle[0])} /></em>
             </h2>
             
             <a 
@@ -225,9 +224,9 @@ export default function Page() {
           </div>
           
           <div>
-            <p className="font-mono text-label uppercase text-accent">Disponible pour</p>
+            <p className="font-mono text-label uppercase text-accent">{h.availableFor}</p>
             <div className="mt-4">
-              {['Projets freelance', 'Collaborations', 'Opportunités CDI'].map(item => (
+              {h.availableItems.map(item => (
                 <ArrowLink key={item} label={item} href="/contact#formulaire" />
               ))}
             </div>

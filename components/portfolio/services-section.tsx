@@ -1,15 +1,17 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
+import { useDict } from '@/i18n/provider'
+import type { Dictionary } from '@/i18n/dictionaries'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Code2, LayoutDashboard, ShoppingBag, Smartphone } from 'lucide-react'
-import { services, type Service } from '@/data/services'
+type Service = Dictionary['services']['items'][number]
 import { SectionLabel } from '@/components/portfolio/primitives'
 import { RevealWords } from '@/components/portfolio/reveal'
 
 const icons = { ecommerce: ShoppingBag, mobile: Smartphone, saas: LayoutDashboard, refonte: Code2 } as const
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
+function ServiceCard({ service, index, exampleLabel }: { service: Service; index: number; exampleLabel: string }) {
   const reduce = useReducedMotion()
   const mx = useMotionValue(-200)
   const my = useMotionValue(-200)
@@ -47,7 +49,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         ))}
       </ul>
       <div className="relative mt-auto flex items-center justify-between gap-4 border-t border-white/10 pt-6">
-        <span className="font-mono text-label uppercase text-tertiary">Exemple</span>
+        <span className="font-mono text-label uppercase text-tertiary">{exampleLabel}</span>
         <Link href={service.example.href} className="group/link inline-flex items-center gap-2 font-mono text-nav uppercase text-text-primary transition-colors hover:text-accent">
           {service.example.label}
           <ArrowUpRight aria-hidden="true" size={16} className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -58,20 +60,21 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 }
 
 export function ServicesSection() {
+  const t = useDict().services
   return (
     <section id="services" className="section-spacing relative">
       <div className="container-portfolio">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionLabel index="02">Services</SectionLabel>
+            <SectionLabel index="02">{t.label}</SectionLabel>
             <h2 className="mt-8 max-w-3xl font-serif text-h2-sm text-balance md:text-h2">
-              <RevealWords text="Ce que je peux" /> <em className="text-accent"><RevealWords text="construire pour vous." startIndex={3} /></em>
+              <RevealWords text={t.title[0]} /> <em className="text-accent"><RevealWords text={t.title[1]} startIndex={t.title[0].split(' ').length} /></em>
             </h2>
           </div>
-          <p className="max-w-sm leading-relaxed text-secondary">De l’idée à la mise en ligne, je m’occupe de tout : design, développement, paiement, hébergement et suivi.</p>
+          <p className="max-w-sm leading-relaxed text-secondary">{t.intro}</p>
         </div>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {services.map((service, index) => <ServiceCard key={service.id} service={service} index={index} />)}
+          {t.items.map((service, index) => <ServiceCard key={service.id} service={service} index={index} exampleLabel={t.example} />)}
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useDict } from '@/i18n/provider'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
@@ -16,7 +17,8 @@ export function CustomCursor() {
   const reduce = useReducedMotion()
   const [enabled, setEnabled] = useState(false)
   const [mode, setMode] = useState<Mode>('default')
-  const [label, setLabel] = useState('Voir')
+  const fallback = useDict().cursor.view
+  const [label, setLabel] = useState(fallback)
   const [visible, setVisible] = useState(false)
   const modeRef = useRef<Mode>('default')
   const x = useMotionValue(-100)
@@ -45,7 +47,7 @@ export function CustomCursor() {
       if (next !== modeRef.current) {
         modeRef.current = next
         setMode(next)
-        if (view) setLabel(view.dataset.cursorLabel ?? 'Voir')
+        if (view) setLabel(view.dataset.cursorLabel ?? fallback)
       }
     }
     const leave = () => setVisible(false)
@@ -55,7 +57,7 @@ export function CustomCursor() {
       window.removeEventListener('pointermove', move)
       document.documentElement.removeEventListener('pointerleave', leave)
     }
-  }, [enabled, x, y])
+  }, [enabled, x, y, fallback])
 
   if (!enabled) return null
   const size = SIZES[mode]
