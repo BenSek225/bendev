@@ -1,5 +1,6 @@
 'use client'
 
+import { RevealWords } from '@/components/portfolio/reveal'
 import { useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -30,7 +31,7 @@ export default function ContactPage() {
       <header className="container-portfolio flex min-h-[65vh] flex-col justify-end gap-6 py-24 md:min-h-[70vh] md:gap-8 md:py-32">
         <motion.div initial="hidden" animate="visible" variants={fadeUp}>
           <SectionLabel index="01">CONTACT</SectionLabel>
-          <h1 className="mt-6 max-w-4xl font-serif text-hero-sm leading-[1.05] text-balance md:mt-8 md:text-hero-md lg:text-hero">Un projet en tête<span className="text-accent"> ?</span></h1>
+          <h1 className="mt-6 max-w-4xl font-serif text-hero-sm leading-[1.05] text-balance md:mt-8 md:text-hero-md lg:text-hero"><RevealWords trigger="mount" delay={0.3} text="Un projet en" /> <span className="text-accent"><RevealWords trigger="mount" delay={0.3} startIndex={3} text="tête ?" /></span></h1>
           <p className="mt-6 max-w-xl text-body-lg leading-relaxed text-secondary md:mt-8">Vous avez un projet en tête ? N&apos;hésitez pas à me contacter. Je serais ravi de discuter de vos idées et de voir comment nous pouvons collaborer.</p>
         </motion.div>
       </header>

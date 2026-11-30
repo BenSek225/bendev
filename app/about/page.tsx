@@ -1,5 +1,6 @@
 'use client'
 
+import { RevealWords } from '@/components/portfolio/reveal'
 import Image from 'next/image'
 import { BookOpen, Cpu, Download, Dumbbell, Feather, Music, Palette, Plane, Puzzle } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -158,7 +159,7 @@ export default function AboutPage() {
     <section className="section-spacing-sm container-portfolio">
       <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
         <motion.div variants={fadeUp}><SectionLabel index="01">À PROPOS</SectionLabel></motion.div>
-        <motion.h1 variants={staggerItem} className="mt-6 max-w-4xl font-serif text-h2 text-balance md:mt-8">Je transforme vos idées complexes en solutions digitales <em className="text-accent">simples et puissantes.</em></motion.h1>
+        <h1 className="mt-6 max-w-4xl font-serif text-h2 text-balance md:mt-8"><RevealWords trigger="mount" delay={0.3} text="Je transforme vos idées complexes en solutions digitales" /> <em className="text-accent"><RevealWords trigger="mount" delay={0.3} startIndex={8} text="simples et puissantes." /></em></h1>
         <motion.p variants={staggerItem} className="mt-6 max-w-2xl text-body-lg text-secondary md:mt-8">Passionné par la création d&apos;expériences numériques exceptionnelles, je combine créativité et expertise technique pour donner vie à vos projets.</motion.p>
       </motion.div>
     </section>

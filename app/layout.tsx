@@ -7,6 +7,8 @@ import { SmoothScrollProvider } from '@/components/portfolio/smooth-scroll-provi
 import { CustomCursor } from '@/components/portfolio/custom-cursor'
 import { Header } from '@/components/portfolio/header'
 import { SiteAtmosphere } from '@/components/portfolio/site-atmosphere'
+import { IntroProvider } from '@/components/portfolio/intro'
+import { ScrollProgress } from '@/components/portfolio/scroll-progress'
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'] })
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -243,11 +245,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json" 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} 
         />
-        <SmoothScrollProvider>
-          <Header />
-          <SiteAtmosphere />
-          {children}
-        </SmoothScrollProvider>
+        <IntroProvider>
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <Header />
+            <SiteAtmosphere />
+            {children}
+          </SmoothScrollProvider>
+        </IntroProvider>
         <CustomCursor />
         <Analytics />
         <SpeedInsights/>

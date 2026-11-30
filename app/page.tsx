@@ -1,11 +1,16 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
 import { ArrowLink, Badge, CTAButton, SectionLabel, StatCounter } from '@/components/portfolio/primitives'
 import { Footer } from '@/components/portfolio/footer'
-import { staggerContainer, staggerItem, fadeUp, fadeUpDelay, scaleIn } from '@/lib/motion'
+import { staggerContainer, staggerItem, fadeUpDelay, scaleIn } from '@/lib/motion'
 import { FloatingOrb, NoiseOverlay } from '@/components/portfolio/ambient-effects'
+import { useIntroReady } from '@/components/portfolio/intro'
+import { DrawUnderline, ImageReveal, RevealWords } from '@/components/portfolio/reveal'
+import { Marquee } from '@/components/portfolio/marquee'
+import { HorizontalProjects } from '@/components/portfolio/horizontal-projects'
 import { featuredProjects } from '@/data/projects'
 import { siteContact, siteStats } from '@/data/site'
 
@@ -18,9 +23,17 @@ const expertise = [
 ]
 
 export default function Page() {
+  const ready = useIntroReady()
+  const reduce = useReducedMotion()
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140])
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -90])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.15])
+
   return (
     <main id="accueil" className="bg-primary text-text-primary">
-      <section className="hero-grid relative min-h-screen overflow-hidden border-b border-white/10 pt-24 lg:pt-0">
+      <section ref={heroRef} className="hero-grid relative min-h-screen overflow-hidden pt-24 lg:pt-0">
         <NoiseOverlay />
         <FloatingOrb size={320} top="12%" left="68%" color="var(--color-accent-glow)" duration={18} />
         
@@ -28,7 +41,8 @@ export default function Page() {
           <motion.div 
             variants={staggerContainer} 
             initial="hidden" 
-            animate="visible" 
+            animate={ready ? 'visible' : 'hidden'} 
+            style={{ y: textY, opacity: textOpacity }}
             className="relative flex flex-col gap-6 py-20 pl-6 md:gap-7 md:py-[89px] md:pl-12 lg:py-24"
           >
             <div className="availability-rail absolute left-0 top-1/2 hidden -translate-y-1/2 md:flex">
@@ -41,7 +55,14 @@ export default function Page() {
             </motion.p>
             
             <motion.h1 variants={staggerItem} className="max-w-[760px] font-serif text-[clamp(2.5rem,5.6vw,5rem)] font-medium leading-[1.08] text-balance">
-              Je conçois<br className="hidden lg:block" /> des solutions digitales<br className="hidden lg:block" /> <em className="text-accent">performantes.</em>
+              <RevealWords trigger="mount" text="Je conçois" delay={0.15} />
+              <br className="hidden lg:block" />{' '}
+              <RevealWords trigger="mount" text="des solutions digitales" delay={0.15} startIndex={2} />
+              <br className="hidden lg:block" />{' '}
+              <em className="relative inline-block text-accent">
+                <RevealWords trigger="mount" text="performantes." delay={0.15} startIndex={5} />
+                <DrawUnderline play={ready} delay={0.95} />
+              </em>
             </motion.h1>
             
             <motion.p variants={fadeUpDelay(0.1)} className="max-w-[540px] text-base leading-relaxed text-secondary md:text-body-lg">
@@ -65,7 +86,7 @@ export default function Page() {
           <motion.div 
             variants={scaleIn} 
             initial="hidden" 
-            animate="visible" 
+            animate={ready ? 'visible' : 'hidden'} 
             className="relative mx-auto flex h-[min(64vh,620px)] w-full max-w-[560px] items-center justify-center lg:h-screen lg:max-w-none"
           >
             <motion.div 
@@ -75,14 +96,17 @@ export default function Page() {
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} 
             />
             
-            <Image 
-              src="/portfolio/portrait.png" 
-              alt="Portrait de Bienvenu Y. Sekongo" 
-              width={720} 
-              height={900} 
-              className="img-warm relative z-10 h-full w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]" 
-              priority 
-            />
+            <motion.div style={{ y: portraitY }} className="relative z-10 h-full w-full">
+              <Image 
+                src="/portfolio/portrait.png" 
+                alt="Portrait de Bienvenu Y. Sekongo" 
+                width={720} 
+                height={900} 
+                sizes="(min-width: 1024px) 42vw, 560px"
+                className="img-warm h-full w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]" 
+                priority 
+              />
+            </motion.div>
             
             <div className="absolute bottom-20 right-0 z-20 bg-elevated/80 p-5 backdrop-blur-sm">
               <p className="font-serif text-xl">Y. Bienvenu Sekongo</p>
@@ -104,6 +128,8 @@ export default function Page() {
         </div>
       </section>
 
+      <Marquee />
+
       <section id="a-propos" className="section-spacing-sm bg-primary">
         <div className="container-portfolio">
           <SectionLabel index="01">À propos</SectionLabel>
@@ -116,19 +142,23 @@ export default function Page() {
             className="mt-10 grid gap-10 lg:grid-cols-[0.85fr_1.3fr_1fr] lg:gap-14"
           >
             <motion.div variants={staggerItem}>
-              <Image 
-                src="/portfolio/contact.png" 
-                alt="Architecture et silhouette dans un espace sombre" 
-                width={560} 
-                height={700} 
-                className="img-bw aspect-[4/5] w-full object-cover lg:max-w-[340px]" 
-              />
+              <ImageReveal className="aspect-[4/5] w-full lg:max-w-[340px]">
+                <Image 
+                  src="/portfolio/contact.png" 
+                  alt="Architecture et silhouette dans un espace sombre" 
+                  width={560} 
+                  height={700} 
+                  sizes="(min-width: 1024px) 340px, 100vw"
+                  className="img-bw h-full w-full object-cover" 
+                />
+              </ImageReveal>
             </motion.div>
             
             <motion.div variants={staggerItem} className="flex flex-col items-start gap-7">            
-              <motion.h2 variants={fadeUp} className="font-serif text-h2-sm md:text-h2 text-balance">
-                Je transforme vos idées en solutions <em className="text-accent">simples et puissantes.</em>
-              </motion.h2>
+              <h2 className="font-serif text-h2-sm md:text-h2 text-balance">
+                <RevealWords text="Je transforme vos idées en solutions" />{' '}
+                <em className="text-accent"><RevealWords text="simples et puissantes." startIndex={6} /></em>
+              </h2>
               
               <motion.p variants={fadeUpDelay(0.1)} className="max-w-[440px] leading-relaxed text-secondary">
                 Avec une approche design simple et épurée, j&apos;interviens sur des projets web & mobile, de la conception à la mise en production.
@@ -157,67 +187,9 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="projets" className="projects-section relative overflow-hidden section-spacing-sm">
-        <FloatingOrb size={260} top="8%" left="72%" color="rgba(230,87,42,.22)" duration={20} />
-        <FloatingOrb size={220} top="62%" left="8%" color="rgba(10,10,10,.28)" duration={24} />
-        
-        <div className="container-portfolio relative z-10">
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <SectionLabel index="02">Projets récents</SectionLabel>
-            <CTAButton label="Voir tous les projets" href="/projects" variant="outline" />
-          </div>
-          
-          <motion.h2 
-            variants={fadeUp} 
-            initial="hidden" 
-            whileInView="visible" 
-            viewport={{ once: true, margin: '-100px' }} 
-            className="mt-10 max-w-3xl font-serif text-h2-sm md:text-h2 text-balance"
-          >
-            Des projets pensés<br />pour avoir un <em>impact.</em>
-          </motion.h2>
-          
-          <motion.div 
-            variants={staggerContainer} 
-            initial="hidden" 
-            whileInView="visible" 
-            viewport={{ once: true, margin: '-100px' }} 
-            className="mt-10 grid gap-8 md:grid-cols-3"
-          >
-            {featuredProjects.map((project, index) => (
-              <motion.article variants={staggerItem} key={project.slug} className="group">
-                <div className="project-image relative overflow-hidden">
-                  <Image 
-                    src={project.featuredImage ?? project.cover ?? ''} 
-                    alt={`Aperçu du projet ${project.title}`} 
-                    width={700} 
-                    height={875} 
-                    className="aspect-[4/5] w-full object-cover transition duration-400 group-hover:scale-105" 
-                  />
-                  <div className="absolute inset-0 bg-black opacity-0 transition-opacity duration-400 group-hover:opacity-15" />
-                </div>
-                
-                <div className="flex items-start gap-6 pt-5">
-                  <span className="font-serif text-3xl">{String(index + 1).padStart(2, '0')}</span>
-                  
-                  <div className="flex-1">
-                    <p className="font-mono text-label uppercase text-black/65">
-                      {project.category} · {project.badge}
-                    </p>
-                    <h3 className="mt-3 font-serif text-2xl">{project.title}</h3>
-                    <p className="mt-3 leading-relaxed text-black/65">
-                      {project.teaser}
-                    </p>
-                    <div className="mt-4 text-black">
-                      <ArrowLink label="Voir le projet" href={`/projects/${project.slug}`} />
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <div id="projets">
+        <HorizontalProjects projects={featuredProjects} />
+      </div>
 
       <section id="contact" className="contact-section relative overflow-hidden section-spacing-sm">
         <Image 
@@ -233,19 +205,15 @@ export default function Page() {
           <div>
             <SectionLabel index="03">Contact</SectionLabel>
             
-            <motion.h2 
-              variants={fadeUp} 
-              initial="hidden" 
-              whileInView="visible" 
-              viewport={{ once: true, margin: '-100px' }} 
-              className="mt-10 max-w-2xl font-serif text-h2-sm md:text-h2 text-balance"
-            >
-              Un projet en tête ?<br /><em className="text-accent">Discutons-en.</em>
-            </motion.h2>
+            <h2 className="mt-10 max-w-2xl font-serif text-h2-sm md:text-h2 text-balance">
+              <RevealWords text="Un projet en tête ?" />
+              <br />
+              <em className="text-accent"><RevealWords text="Discutons-en." startIndex={4} /></em>
+            </h2>
             
             <a 
               href={`mailto:${siteContact.email}`} 
-              className="mt-10 inline-block font-mono text-nav uppercase text-secondary transition-colors hover:text-accent"
+              className="link-underline mt-10 inline-block font-serif text-2xl text-text-primary transition-colors hover:text-accent md:text-4xl"
             >
               {siteContact.email}
             </a>

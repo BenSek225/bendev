@@ -1,5 +1,6 @@
 'use client'
 
+import { RevealWords } from '@/components/portfolio/reveal'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Badge, CTAButton, ProgressBar, SectionLabel, StatCounter } from '@/components/portfolio/primitives'
 import { Footer } from '@/components/portfolio/footer'
@@ -39,7 +40,7 @@ export default function SkillsPage() {
       <section className="container-portfolio pb-16 pt-32 md:pb-20 md:pt-40">
         <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
           <motion.div variants={staggerItem}><SectionLabel index="01">COMPÉTENCES</SectionLabel></motion.div>
-          <motion.h1 variants={staggerItem} className="mt-6 max-w-4xl font-serif text-h2 text-balance md:mt-8 md:text-[64px] md:leading-[1.05]">Une expertise <em className="text-accent">technique solide</em>, une vision créative.</motion.h1>
+          <h1 className="mt-6 max-w-4xl font-serif text-h2 text-balance md:mt-8 md:text-[64px] md:leading-[1.05]"><RevealWords trigger="mount" delay={0.3} text="Une expertise" /> <em className="text-accent"><RevealWords trigger="mount" delay={0.3} startIndex={2} text="technique solide," /></em> <RevealWords trigger="mount" delay={0.3} startIndex={4} text="une vision créative." /></h1>
           <motion.p variants={staggerItem} className="mt-6 max-w-2xl text-body-lg leading-relaxed text-secondary md:mt-8">Une expertise fullstack combinée à une vision créative pour créer des solutions digitales innovantes, performantes et scalables.</motion.p>
         </motion.div>
       </section>
