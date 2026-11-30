@@ -11,7 +11,7 @@ import { Badge, CTAButton, SectionLabel } from '@/components/portfolio/primitive
 import { fadeUp, staggerContainer, staggerItem } from '@/lib/motion'
 import { RevealWords } from '@/components/portfolio/reveal'
 
-const fallbackImages = ['/portfolio/project-arlett.png']
+const fallbackImages = ['/portfolio/project-arlett.webp']
 
 function ParallaxImage({ src, alt }: { src: string; alt: string }) {
   const { scrollYProgress } = useScroll()

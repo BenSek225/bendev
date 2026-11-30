@@ -99,7 +99,7 @@ export default function Page() {
             
             <motion.div style={{ y: portraitY }} className="relative z-10 h-full w-full">
               <Image 
-                src="/portfolio/portrait.png" 
+                src="/portfolio/portrait.webp" 
                 alt="Portrait de Bienvenu Y. Sekongo" 
                 width={720} 
                 height={900} 
@@ -145,7 +145,7 @@ export default function Page() {
             <motion.div variants={staggerItem}>
               <ImageReveal className="aspect-[4/5] w-full lg:max-w-[340px]">
                 <Image 
-                  src="/portfolio/contact.png" 
+                  src="/portfolio/contact.webp" 
                   alt="Architecture et silhouette dans un espace sombre" 
                   width={560} 
                   height={700} 
@@ -198,7 +198,7 @@ export default function Page() {
 
       <section id="contact" className="contact-section relative overflow-hidden section-spacing-sm">
         <Image 
-          src="/portfolio/contact.png" 
+          src="/portfolio/contact.webp" 
           alt="Couloir architectural éclairé par une lumière orange" 
           fill 
           className="object-cover opacity-25" 

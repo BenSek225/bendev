@@ -167,13 +167,13 @@ export const metadata: Metadata = {
     siteName: 'BenDev',
     title: 'Y. Bienvenu Sekongo — Développeur logiciel',
     description: 'Des produits digitaux fiables, performants et utiles, du premier pixel au dernier endpoint.',
-    images: [{ url: '/portfolio/portrait.png', width: 1200, height: 1200, alt: 'Portrait de Y. Bienvenu Sekongo' }],
+    images: [{ url: '/portfolio/portrait.webp', width: 1200, height: 1200, alt: 'Portrait de Y. Bienvenu Sekongo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Y. Bienvenu Sekongo — Développeur logiciel',
     description: 'Portfolio de développeur logiciel basé à Abidjan.',
-    images: ['/portfolio/portrait.png'],
+    images: ['/portfolio/portrait.webp'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
 }
@@ -190,7 +190,7 @@ const structuredData = {
   name: 'Y. Bienvenu Sekongo',
   alternateName: 'Bienvenu Sekongo',
   url: siteUrl,
-  image: `${siteUrl}/portfolio/portrait.png`,
+  image: `${siteUrl}/portfolio/portrait.webp`,
   jobTitle: 'Développeur logiciel fullstack',
   worksFor: {
     '@type': 'Organization',

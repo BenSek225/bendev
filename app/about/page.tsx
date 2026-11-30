@@ -64,7 +64,7 @@ const interests = [
 ] as const
 
 // Images disponibles pour les centres d'intérêt
-const bgImages = ['1.png', '2.jpg', '3.jpg', '4.png', '5.jpg', '6.jpg', '6.png', '7.png', '8.png', '9.jpg', '10.jpg', '11.png', '12.jpg', '13.jpg', '14.jpg', '15.jpg', '16.jpg', '17.jpg', '18.jpg', '18.jpg']
+const bgImages = Array.from({ length: 19 }, (_, i) => `${i + 1}.webp`)
 
 // Composant pour une carte d'intérêt avec image aléatoire rotative
 function InterestCard({ icon: Icon, title, description, index }: { icon: any; title: string; description: string; index: number }) {
@@ -165,7 +165,7 @@ export default function AboutPage() {
     </section>
 
     <section className="container-portfolio grid gap-10 pb-16 md:grid-cols-[minmax(260px,0.8fr)_1.2fr] md:gap-20 md:pb-20">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={scaleIn} className="relative aspect-[4/5] overflow-hidden img-warm"><Image src="/portfolio/portrait.png" alt="Bienvenu Sekongo dans son espace de travail" fill className="object-cover" sizes="(max-width: 768px) 100vw, 40vw" /></motion.div>
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={scaleIn} className="relative aspect-[4/5] overflow-hidden img-warm"><Image src="/portfolio/portrait.webp" alt="Bienvenu Sekongo dans son espace de travail" fill className="object-cover" sizes="(max-width: 768px) 100vw, 40vw" /></motion.div>
       <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={staggerContainer} className="flex flex-col justify-center gap-6">
         <motion.h2 variants={staggerItem} className="font-serif text-h2-sm">Développeur Web & Mobile FullStack</motion.h2>
         <motion.p variants={staggerItem} className="text-secondary">Avec {siteStats.experience}+ ans d&apos;expérience, j&apos;ai construit des produits concrets utilisés par de vraies personnes. Du e-commerce surtout, mais aussi des plateformes de communication et des SaaS. Je maîtrise des technologies modernes pour créer des solutions complètes et performantes, du premier pixel au dernier endpoint.</motion.p>
