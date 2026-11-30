@@ -5,7 +5,6 @@ const nextConfig = {
   },
   images: {
     unoptimized: false,
-    domains: ['bendev.site'],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -17,7 +16,7 @@ const nextConfig = {
       headers: [
         {
           key: 'Content-Security-Policy',
-          value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://vitals.vercel-insights.com; frame-ancestors 'none';"
+          value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://vitals.vercel-insights.com; frame-ancestors 'none';"
         },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'DENY' },
@@ -31,16 +30,6 @@ const nextConfig = {
   // Optimisations de performance
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
-  },
-  // Redirections de sécurité
-  async redirects() {
-    return [
-      {
-        source: '/.well-known/:path*',
-        destination: '/404',
-        permanent: false,
-      },
-    ]
   },
 }
 

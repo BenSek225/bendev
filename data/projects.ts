@@ -2,7 +2,15 @@ export interface Project {
   slug: string
   title: string
   category: 'Web' | 'Mobile'
-  year: number
+  year: string
+  /** Accroche courte pour les cartes (accueil, liste) */
+  teaser: string
+  /** Étiquette secteur affichée sur les cartes */
+  badge: string
+  /** Image verticale utilisée sur l'accueil */
+  featuredImage?: string
+  /** Mis en avant sur l'accueil */
+  featured?: boolean
   shortDescription: string
   role?: string
   about: string
@@ -24,9 +32,13 @@ export interface Project {
 export const projects: Record<string, Project> = {
   'la-maison-arlett': {
     slug: 'la-maison-arlett',
+    teaser: "Site vitrine et e-commerce pour une marque de vêtement premium basée à Abidjan.",
+    badge: "E-commerce premium",
+    featuredImage: '/portfolio/project-arlett.png',
+    featured: true,
     title: 'La Maison Arlett',
     category: 'Web',
-    year: 2026,
+    year: '2026',
     shortDescription: 'Mini-ERP Fashion & E-commerce Premium - Système complet de gestion retail et mode pour une maison ivoirienne établie depuis plus de 7 ans.',
     role: 'Lead Full-Stack Developer',
     about: 'Arlett Abidjan n\'est pas un simple site e-commerce. C\'est l\'infrastructure digitale complète d\'une maison de mode ivoirienne : un Mini-ERP centralisé qui unifie la vente en ligne, l\'atelier Sur-mesure et la gestion interne des opérations physiques. Conçu pour la montée en gamme, la structuration et l\'ouverture internationale depuis Abidjan vers le monde. La plateforme incarne l\'élégance, la confiance et le désir, avec chaque interaction pensée pour inspirer et offrir une expérience à la hauteur des standards du luxe accessible.',
@@ -34,7 +46,7 @@ export const projects: Record<string, Project> = {
       'E-commerce B2C : Catalogue prêt-à-porter avec fiches détaillées, panier, tunnel de commande 3 étapes (Adresse CI/International, Expédition, Paiement)',
       'Guest Checkout : Commande sans compte via session anonyme Supabase, liaison automatique à l\'inscription',
       'Paiements : Mobile Money (Orange, MTN, Moov, Wave via PaiementPro), Paiement en boutique',
-      'Livraison 3 zones : Abidjan 2 000 FCFA, CI hors Abidjan 4 000 FCFA, International 35 000 FCFA, Retrait Atelier gratuit (Donnée à mettre à jour)' ,
+      'Livraison 3 zones : Abidjan 2 000 FCFA, CI hors Abidjan 4 000 FCFA, International 35 000 FCFA, Retrait Atelier gratuit',
       'Sur-mesure & Couture : Formulaire mensurations, devis en ligne, jalons de production, assignation couturier',
       'Dashboard Admin complet : KPIs temps réel, graphiques CA (Recharts), gestion produits/stock/commandes/utilisateurs, Point de Vente physique (POS), Finance, Messages, Notifications Realtime',
       'Dashboard Employé : POS boutique, gestion commandes assignées, consultation stock avec alertes, signalement rupture',
@@ -109,9 +121,13 @@ export const projects: Record<string, Project> = {
   },
   'ayi-premium': {
     slug: 'ayi-premium',
+    teaser: "Plateforme de commande et livraison d'attiéké à Abidjan, cofondée en tant que CTO.",
+    badge: "Livraison",
+    featuredImage: '/portfolio/project-ayi.png',
+    featured: true,
     title: 'Ayi Premium',
     category: 'Web',
-    year: 2025-2026,
+    year: '2025–2026',
     shortDescription: "Plateforme foodtech e-commerce de commande et livraison d'attiéké premium par pré-commande groupée à Abidjan.",
     role: 'Cofondateur & CTO',
     about: 'Ayi Premium est une startup foodtech que j\'ai cofondée en tant que CTO, spécialisée dans la vente d\'attiéké premium à Abidjan, Côte d\'Ivoire. La plateforme gère des pré-commandes groupées avec un système multi-rôles (clients, ambassadeurs, livreurs, admins) et un système de tombola intégré. Je pilote l\'ensemble de l\'architecture technique, du développement à la production, en collaboration avec une équipe de développeurs.',
@@ -187,9 +203,11 @@ export const projects: Record<string, Project> = {
   },
   'locat-mobile': {
     slug: 'locat-mobile',
+    teaser: "Application de gestion locative pour propriétaires et locataires en Côte d’Ivoire.",
+    badge: "Gestion locative",
     title: 'Locat Mobile',
     category: 'Mobile',
-    year: 2025,
+    year: '2025',
     shortDescription: 'Application mobile complète de gestion locative pour la Côte d\'Ivoire. Solution moderne pour révolutionner la gestion immobilière avec gérants et locataires.',
     role: 'Créateur & Fondateur',
     about: 'Locat Mobile est une application React Native (Expo) que j\'ai créée et fondée pour digitaliser la gestion locative en Côte d\'Ivoire. La plateforme connecte gérants immobiliers et locataires dans une solution complète : gestion de structures/logements/contrats, validation de paiements Mobile Money, génération automatique de quittances PDF, rappels automatisés et module de commissions. L\'application remplace le travail de l\'agent immobilier traditionnel (7-12% par loyer) en automatisant la gestion pour seulement 3-5% de commission.',
@@ -267,9 +285,13 @@ export const projects: Record<string, Project> = {
   },
   'tontine-plus': {
     slug: 'tontine-plus',
+    teaser: "App mobile pour digitaliser et sécuriser les tontines en Côte d’Ivoire.",
+    badge: "Fintech",
+    featuredImage: '/portfolio/project-tontine.png',
+    featured: true,
     title: 'Tontine+',
     category: 'Mobile',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Application mobile pour digitaliser, sécuriser et faciliter la pratique des tontines en Côte d\'Ivoire — de l\'épargne communautaire informelle au système bancaire structuré.',
     role: 'Créateur & Lead Developer',
     about: 'Tontine+ est un projet de grande envergure né sur les bancs de l\'université en travail de groupe, mais devenu un projet personnel auquel j\'ai consacré des centaines d\'heures pour le finaliser et perfectionner mes compétences en développement mobile. Une tontine est une forme d\'épargne communautaire très répandue en Côte d\'Ivoire : un groupe de personnes verse régulièrement une somme fixe dans une cagnotte, et à tour de rôle, chaque membre reçoit la somme totale. Traditionnellement gérée de manière informelle (papier, mémoire), cette pratique souffre parfois d\'un manque de crédibilité et d\'incidents fâcheux. Tontine+ apporte la solution : une application mobile qui organise, sécurise et garantit la fiabilité des tontines grâce à l\'intégration bancaire et Mobile Money, tout en respectant la culture d\'épargne locale.',
@@ -345,9 +367,11 @@ export const projects: Record<string, Project> = {
   },
   'volaille-du-belier': {
     slug: 'volaille-du-belier',
+    teaser: "Marketplace e-commerce et gestion complète pour la vente de produits avicoles, 5 interfaces.",
+    badge: "Marketplace",
     title: 'Volaille du Bélier',
     category: 'Web',
-    year: 2025-2026,
+    year: '2025–2026',
     shortDescription: 'Plateforme e-commerce complète et écosystème multi-rôles pour digitaliser la chaîne de valeur avicole en Côte d\'Ivoire — MVP production-ready avec 5 interfaces intégrées.',
     role: 'Lead Full-Stack Developer',
     about: 'Volaille du Bélier est une solution digitale complète qui transforme la chaîne de valeur avicole en Côte d\'Ivoire. La plateforme connecte clients, boutiques, franchises, usines et administrateurs dans un écosystème intégré de marketplace, gestion de stocks, logistique et paiements. En tant que Lead Full-Stack Developer, j\'ai conçu et développé ce MVP production-ready sur 6 mois de développement intensif : 289 fichiers TypeScript, 75 composants React, 39 hooks optimisés avec React Query, 59 pages fonctionnelles et 28 scripts SQL. L\'architecture modulaire et les optimisations poussées (cache intelligent, optimistic updates) ont permis des gains de performance de 70-85% avec 80-90% moins de requêtes API.',
@@ -431,9 +455,11 @@ export const projects: Record<string, Project> = {
   },
   'repertoire-plus': {
     slug: 'repertoire-plus',
+    teaser: "Plateforme SaaS de communication SMS et campagnes marketing pour régions à accès internet limité.",
+    badge: "SaaS & SMS",
     title: 'Répertoire+',
     category: 'Web',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Plateforme SaaS centralisée de communication SMS et campagnes marketing pour régions à accès internet limité — conçue pour l\'impact social avec scalabilité et accessibilité.',
     role: 'Lead Full-Stack Developer & System Designer',
     about: 'Répertoire+ est une plateforme web centralisée créée pour optimiser et moderniser les services de communication basés sur SMS, particulièrement dans les régions où l\'accès internet est limité mais l\'utilisation du téléphone mobile est omniprésente. En tant que Lead Full-Stack Developer et System Designer, j\'ai conçu l\'architecture système et développé une solution unifiée qui combine la gestion de contacts, l\'envoi de SMS en masse, les abonnements aux services, les paiements électroniques et les rapports détaillés dans une seule interface accessible. La plateforme a été conçue avec un fort accent sur l\'accessibilité, la scalabilité et l\'impact social, permettant aux entreprises, institutions et organisations de livrer des alertes, notifications, rappels et informations efficacement via SMS. Ce projet démontre ma capacité à concevoir des solutions numériques du monde réel, structurer des systèmes complexes et construire des plateformes adaptées aux contraintes des marchés locaux et émergents.',
@@ -508,9 +534,11 @@ export const projects: Record<string, Project> = {
   },
   'oba-lii': {
     slug: 'oba-lii',
+    teaser: "App mobile de commande et livraison de repas avec suivi temps réel.",
+    badge: "Food delivery",
     title: 'Ôba-lii',
     category: 'Mobile',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Application mobile cross-platform complète de commande et livraison de repas avec suivi GPS temps réel, paiements sécurisés et trois interfaces (Client, Livreur, Restaurant) — Projet personnel vendu avec succès.',
     role: 'Full-Stack Mobile Developer',
     about: 'Ôba-lii est une application mobile cross-platform complète conçue pour simplifier la commande de repas auprès de restaurants locaux et de traiteurs. L\'application se concentre sur la vitesse, la convivialité, la sécurité et le suivi des commandes en temps réel, offrant une expérience fluide de la sélection des repas à la livraison. En tant que Full-Stack Mobile Developer, j\'ai développé un écosystème complet avec trois interfaces distinctes : l\'interface client pour naviguer dans les menus, ajouter au panier et suivre les commandes, l\'interface livreur pour gérer les livraisons et optimiser les trajets avec Google Maps, et l\'interface restaurant pour gérer les commandes entrantes, les stocks de menu et les notifications en temps réel. L\'objectif d\'Ôba-lii est de fournir une solution numérique fiable et intuitive pour les petits commerces alimentaires locaux, tout en garantissant que les clients peuvent commander facilement, de manière sécurisée et efficace. Le projet démontre une expertise forte en développement mobile cross-platform, systèmes temps réel, intégration de paiements sécurisés, géolocalisation en temps réel et conception centrée sur l\'utilisateur adaptée à plusieurs rôles.',
@@ -592,6 +620,10 @@ export const projects: Record<string, Project> = {
 export function getProject(slug: string): Project | null {
   return projects[slug] || null
 }
+
+export const projectList: Project[] = Object.values(projects)
+
+export const featuredProjects: Project[] = projectList.filter((project) => project.featured)
 
 export function getAllProjectSlugs(): string[] {
   return Object.keys(projects)

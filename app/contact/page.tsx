@@ -17,7 +17,7 @@ const contacts = [
 
 const faqs = [
   ['Quels sont vos tarifs ?', 'Mes tarifs varient en fonction de la complexité du projet, de sa durée et des fonctionnalités requises. Je propose des devis personnalisés après une première consultation pour comprendre vos besoins spécifiques.'],
-  ['Quel est votre délai de réalisation ?', 'Le délai dépend de la complexité du projet et de ma charge de travail actuelle. Pour un site vitrine simple, comptez environ quelque jours. Pour des projets plus complexes, le délai peut s’étendre à plusieurs semaines.'],
+  ['Quel est votre délai de réalisation ?', 'Le délai dépend de la complexité du projet et de ma charge de travail actuelle. Pour un site vitrine simple, comptez environ quelques jours. Pour des projets plus complexes, le délai peut s’étendre à plusieurs semaines.'],
   ['Travaillez-vous à distance ?', 'Oui, je travaille principalement à distance, ce qui me permet de collaborer avec des clients du monde entier. Je reste disponible pour des visioconférences et une communication régulière tout au long du projet.'],
   ['Proposez-vous des services de maintenance ?', 'Oui, je propose des services de maintenance et de support technique pour les sites et applications que je développe. Je peux également vous former à leur utilisation.'],
 ]

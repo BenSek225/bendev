@@ -5,34 +5,10 @@ import { motion } from 'framer-motion'
 import { ArrowLink, Badge, CTAButton, SectionLabel, StatCounter } from '@/components/portfolio/primitives'
 import { Footer } from '@/components/portfolio/footer'
 import { staggerContainer, staggerItem, fadeUp, fadeUpDelay, scaleIn } from '@/lib/motion'
-import { FloatingOrb, NoiseOverlay, PortraitTilt } from '@/components/portfolio/ambient-effects'
+import { FloatingOrb, NoiseOverlay } from '@/components/portfolio/ambient-effects'
+import { featuredProjects } from '@/data/projects'
+import { siteContact, siteStats } from '@/data/site'
 
-const projects = [
-  { 
-    number: '01', 
-    title: 'La Maison Arlett', 
-    category: 'Web · E-commerce Premium', 
-    description: 'Site vitrine et e-commerce pour une marque de vêtement premium basée à Abidjan.', 
-    href: '/projects/la-maison-arlett', 
-    image: '/portfolio/project-arlett.png' 
-  },
-  { 
-    number: '02', 
-    title: 'Ayi Premium', 
-    category: 'Web · Livraison', 
-    description: "Plateforme de commande et livraison d'attiéké à Abidjan.", 
-    href: '/projects/ayi-premium', 
-    image: '/portfolio/project-ayi.png' 
-  },
-  { 
-    number: '03', 
-    title: 'Tontine+', 
-    category: 'Mobile · Fintech', 
-    description: "App mobile pour digitaliser et sécuriser les tontines en Côte d'Ivoire.", 
-    href: '/projects/tontine-plus', 
-    image: '/portfolio/project-tontine.png' 
-  },
-]
 
 const expertise = [
   'Développement Web', 
@@ -64,7 +40,7 @@ export default function Page() {
               Développeur Web &amp; Mobile Fullstack
             </motion.p>
             
-            <motion.h1 variants={staggerItem} className="max-w-[760px] font-serif text-hero-sm font-medium leading-[1.1] text-balance md:text-hero-md lg:text-hero">
+            <motion.h1 variants={staggerItem} className="max-w-[760px] font-serif text-[clamp(2.5rem,5.6vw,5rem)] font-medium leading-[1.08] text-balance">
               Je conçois<br className="hidden lg:block" /> des solutions digitales<br className="hidden lg:block" /> <em className="text-accent">performantes.</em>
             </motion.h1>
             
@@ -106,13 +82,11 @@ export default function Page() {
               height={900} 
               className="img-warm relative z-10 h-full w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]" 
               priority 
-              placeholder="blur" 
-              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD" 
             />
             
             <div className="absolute bottom-20 right-0 z-20 bg-elevated/80 p-5 backdrop-blur-sm">
               <p className="font-serif text-xl">Y. Bienvenu Sekongo</p>
-              <p className="mt-2 font-mono text-label uppercase text-accent">Développeur LOGICIEL</p>
+              <p className="mt-2 font-mono text-label uppercase text-accent">Développeur full-stack</p>
               <p className="mt-2 font-mono text-label text-secondary">
                 Basé à Abidjan,<br />Côte d&apos;Ivoire
               </p>
@@ -148,14 +122,12 @@ export default function Page() {
                 width={560} 
                 height={700} 
                 className="img-bw aspect-[4/5] w-full object-cover lg:max-w-[340px]" 
-                placeholder="blur" 
-                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD" 
               />
             </motion.div>
             
             <motion.div variants={staggerItem} className="flex flex-col items-start gap-7">            
               <motion.h2 variants={fadeUp} className="font-serif text-h2-sm md:text-h2 text-balance">
-                Je transforme vos idées en solution <em className="text-accent">simples et puissantes.</em>
+                Je transforme vos idées en solutions <em className="text-accent">simples et puissantes.</em>
               </motion.h2>
               
               <motion.p variants={fadeUpDelay(0.1)} className="max-w-[440px] leading-relaxed text-secondary">
@@ -169,9 +141,9 @@ export default function Page() {
               <p className="mb-7 font-mono text-label uppercase text-accent">Chiffres clés</p>
               
               <div className="grid grid-cols-3 gap-4 border-b border-white/10 pb-8">
-                <StatCounter target={15} suffix="+" label="Projets réalisés" compact />
-                <StatCounter target={8} suffix="+" label="Clients satisfaits" compact />
-                <StatCounter target={3} suffix="+" label="Années d'expérience" compact />
+                <StatCounter target={siteStats.projects} suffix="+" label="Projets réalisés" compact />
+                <StatCounter target={siteStats.clients} suffix="+" label="Clients satisfaits" compact />
+                <StatCounter target={siteStats.experience} suffix="+" label="Années d'expérience" compact />
               </div>
               
               <div className="pt-8">
@@ -212,34 +184,32 @@ export default function Page() {
             viewport={{ once: true, margin: '-100px' }} 
             className="mt-10 grid gap-8 md:grid-cols-3"
           >
-            {projects.map(project => (
-              <motion.article variants={staggerItem} key={project.title} className="group">
+            {featuredProjects.map((project, index) => (
+              <motion.article variants={staggerItem} key={project.slug} className="group">
                 <div className="project-image relative overflow-hidden">
                   <Image 
-                    src={project.image} 
+                    src={project.featuredImage ?? project.cover ?? ''} 
                     alt={`Aperçu du projet ${project.title}`} 
                     width={700} 
                     height={875} 
                     className="aspect-[4/5] w-full object-cover transition duration-400 group-hover:scale-105" 
-                    placeholder="blur" 
-                    blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD" 
                   />
                   <div className="absolute inset-0 bg-black opacity-0 transition-opacity duration-400 group-hover:opacity-15" />
                 </div>
                 
                 <div className="flex items-start gap-6 pt-5">
-                  <span className="font-serif text-3xl">{project.number}</span>
+                  <span className="font-serif text-3xl">{String(index + 1).padStart(2, '0')}</span>
                   
                   <div className="flex-1">
                     <p className="font-mono text-label uppercase text-black/65">
-                      {project.category}
+                      {project.category} · {project.badge}
                     </p>
                     <h3 className="mt-3 font-serif text-2xl">{project.title}</h3>
                     <p className="mt-3 leading-relaxed text-black/65">
-                      {project.description}
+                      {project.teaser}
                     </p>
                     <div className="mt-4 text-black">
-                      <ArrowLink label="Voir le projet" href={project.href} />
+                      <ArrowLink label="Voir le projet" href={`/projects/${project.slug}`} />
                     </div>
                   </div>
                 </div>
@@ -274,10 +244,10 @@ export default function Page() {
             </motion.h2>
             
             <a 
-              href="mailto:sekongobienvenu22@gmail.com" 
+              href={`mailto:${siteContact.email}`} 
               className="mt-10 inline-block font-mono text-nav uppercase text-secondary transition-colors hover:text-accent"
             >
-              sekongobienvenu22@gmail.com
+              {siteContact.email}
             </a>
           </div>
           
@@ -285,7 +255,7 @@ export default function Page() {
             <p className="font-mono text-label uppercase text-accent">Disponible pour</p>
             <div className="mt-4">
               {['Projets freelance', 'Collaborations', 'Opportunités CDI'].map(item => (
-                <ArrowLink key={item} label={item} href="#contact" />
+                <ArrowLink key={item} label={item} href="/contact" />
               ))}
             </div>
           </div>
