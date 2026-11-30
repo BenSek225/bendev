@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { AtSign, GitBranch, Mail, MapPin, MessageCircle, Plus, ArrowUpRight } from 'lucide-react'
 import { Footer } from '@/components/portfolio/footer'
 import { SectionLabel } from '@/components/portfolio/primitives'
+import { ContactForm } from '@/components/portfolio/contact-form'
 import { fadeUp, staggerContainer, staggerItem } from '@/lib/motion'
 
 const contacts = [
@@ -36,6 +37,20 @@ export default function ContactPage() {
         </motion.div>
       </header>
 
+      <section id="formulaire" className="container-portfolio grid gap-14 border-t border-white/10 py-16 md:py-24 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:h-fit">
+          <SectionLabel index="02">Votre projet</SectionLabel>
+          <h2 className="mt-6 font-serif text-h2-sm text-balance md:text-h2">Parlez-moi de <em className="text-accent">votre idée.</em></h2>
+          <p className="mt-6 max-w-sm leading-relaxed text-secondary">Deux minutes suffisent. Plus vous m’en dites, plus ma réponse sera précise : budget, délai, exemples de sites que vous aimez…</p>
+          <ul className="mt-10 flex flex-col gap-4 font-mono text-label uppercase text-secondary">
+            <li className="flex items-center gap-3"><span className="size-1.5 rounded-full bg-accent" />Premier échange gratuit</li>
+            <li className="flex items-center gap-3"><span className="size-1.5 rounded-full bg-accent" />Devis détaillé sous quelques jours</li>
+            <li className="flex items-center gap-3"><span className="size-1.5 rounded-full bg-accent" />Réponse sous 24 à 48 h</li>
+          </ul>
+        </div>
+        <ContactForm />
+      </section>
+
       <section className="border-y border-white/10 bg-surface py-12 md:py-16">
         <div className="container-portfolio">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={staggerContainer} className="grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2">
@@ -61,7 +76,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="container-portfolio py-16 md:py-20"><SectionLabel index="02">QUESTIONS FRÉQUENTES</SectionLabel><div className="mt-10 border-t border-white/10">{faqs.map(([question, answer], index) => { const isOpen = open === index; return <div key={question} className="border-b border-white/10"><button type="button" onClick={() => setOpen(isOpen ? null : index)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-6 text-left"><span className="font-serif text-heading-sm">{question}</span><Plus aria-hidden="true" className={`shrink-0 text-accent transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} size={22} /></button><AnimatePresence initial={false}>{isOpen && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden"><p className="max-w-2xl pb-6 text-body-lg leading-relaxed text-secondary">{answer}</p></motion.div>}</AnimatePresence></div> })}</div></section>
+      <section className="container-portfolio py-16 md:py-20"><SectionLabel index="03">QUESTIONS FRÉQUENTES</SectionLabel><div className="mt-10 border-t border-white/10">{faqs.map(([question, answer], index) => { const isOpen = open === index; return <div key={question} className="border-b border-white/10"><button type="button" onClick={() => setOpen(isOpen ? null : index)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-6 text-left"><span className="font-serif text-heading-sm">{question}</span><Plus aria-hidden="true" className={`shrink-0 text-accent transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} size={22} /></button><AnimatePresence initial={false}>{isOpen && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden"><p className="max-w-2xl pb-6 text-body-lg leading-relaxed text-secondary">{answer}</p></motion.div>}</AnimatePresence></div> })}</div></section>
 
       <section className="border-t border-white/10 bg-surface py-16 md:py-20"><div className="container-portfolio flex flex-col gap-4 md:flex-row md:items-start md:justify-between"><div className="flex items-center gap-3 font-mono text-label uppercase text-accent"><MapPin aria-hidden="true" size={18} />Abidjan, Côte d&apos;Ivoire</div><p className="max-w-xl text-body-lg text-secondary">Basé à Abidjan, je travaille avec des clients du monde entier. Je suis ouvert aux collaborations à distance et aux projets internationaux.</p></div></section>
       <Footer />

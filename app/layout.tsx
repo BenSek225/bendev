@@ -9,6 +9,7 @@ import { Header } from '@/components/portfolio/header'
 import { SiteAtmosphere } from '@/components/portfolio/site-atmosphere'
 import { IntroProvider } from '@/components/portfolio/intro'
 import { ScrollProgress } from '@/components/portfolio/scroll-progress'
+import { WhatsAppButton } from '@/components/portfolio/whatsapp-button'
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'] })
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -251,6 +252,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Header />
             <SiteAtmosphere />
             {children}
+            <WhatsAppButton />
           </SmoothScrollProvider>
         </IntroProvider>
         <CustomCursor />

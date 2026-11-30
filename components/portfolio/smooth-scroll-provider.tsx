@@ -20,7 +20,18 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   }, [])
 
   // a new page always starts at the top, without a smooth scroll back up
-  useEffect(() => { lenisRef.current?.scrollTo(0, { immediate: true }) }, [pathname])
+  useEffect(() => {
+    const hash = window.location.hash
+    if (!hash) { lenisRef.current?.scrollTo(0, { immediate: true }); return }
+    // links like /contact#formulaire: wait for the page transition, then glide to the anchor
+    const timer = window.setTimeout(() => {
+      const target = document.querySelector(hash)
+      if (!target) return
+      if (lenisRef.current) lenisRef.current.scrollTo(target as HTMLElement, { offset: -100 })
+      else target.scrollIntoView()
+    }, 600)
+    return () => window.clearTimeout(timer)
+  }, [pathname])
 
   // the mobile menu sets this attribute to freeze the page behind it
   useEffect(() => {

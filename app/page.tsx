@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowLink, Badge, CTAButton, SectionLabel, StatCounter } from '@/components/portfolio/primitives'
@@ -11,6 +12,8 @@ import { useIntroReady } from '@/components/portfolio/intro'
 import { DrawUnderline, ImageReveal, RevealWords } from '@/components/portfolio/reveal'
 import { Marquee } from '@/components/portfolio/marquee'
 import { HorizontalProjects } from '@/components/portfolio/horizontal-projects'
+import { ServicesSection } from '@/components/portfolio/services-section'
+import { ProcessSection } from '@/components/portfolio/process-section'
 import { featuredProjects } from '@/data/projects'
 import { siteContact, siteStats } from '@/data/site'
 
@@ -66,14 +69,12 @@ export default function Page() {
             </motion.h1>
             
             <motion.p variants={fadeUpDelay(0.1)} className="max-w-[540px] text-base leading-relaxed text-secondary md:text-body-lg">
-              Développeur passionné par la création de logiciels fiables. Je transforme des idées complexes en produits digitaux, avec une attention constante portée à la qualité logicielle et à l&apos;expérience utilisateur.
+              Sites e-commerce avec Mobile Money, applications mobiles, outils métier : je prends votre idée et je la livre en production, de la maquette au déploiement.
             </motion.p>
             
             <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-6">
-              <CTAButton label="Voir mes projets" href="/projects" />
-              <span className="font-mono text-nav text-secondary">
-                Basé à Abidjan,<br className="md:hidden" /> Côte d&apos;Ivoire
-              </span>
+              <CTAButton label="Démarrer un projet" href="/contact#formulaire" />
+              <Link href="/projects" className="link-underline font-mono text-nav uppercase text-secondary hover:text-text-primary">Voir mes projets</Link>
             </motion.div>
             
             <motion.div variants={staggerItem} className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-3">
@@ -187,9 +188,13 @@ export default function Page() {
         </div>
       </section>
 
+      <ServicesSection />
+
       <div id="projets">
         <HorizontalProjects projects={featuredProjects} />
       </div>
+
+      <ProcessSection />
 
       <section id="contact" className="contact-section relative overflow-hidden section-spacing-sm">
         <Image 
@@ -203,7 +208,7 @@ export default function Page() {
         
         <div className="container-portfolio relative z-10 grid gap-14 lg:grid-cols-[1.5fr_0.8fr]">
           <div>
-            <SectionLabel index="03">Contact</SectionLabel>
+            <SectionLabel index="05">Contact</SectionLabel>
             
             <h2 className="mt-10 max-w-2xl font-serif text-h2-sm md:text-h2 text-balance">
               <RevealWords text="Un projet en tête ?" />
@@ -223,7 +228,7 @@ export default function Page() {
             <p className="font-mono text-label uppercase text-accent">Disponible pour</p>
             <div className="mt-4">
               {['Projets freelance', 'Collaborations', 'Opportunités CDI'].map(item => (
-                <ArrowLink key={item} label={item} href="/contact" />
+                <ArrowLink key={item} label={item} href="/contact#formulaire" />
               ))}
             </div>
           </div>

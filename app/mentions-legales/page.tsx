@@ -31,7 +31,8 @@ const sections = [
   {
     title: 'Données personnelles',
     body: [
-      'Ce site ne dépose pas de cookies publicitaires et ne collecte pas de données personnelles via un formulaire.',
+      'Ce site ne dépose pas de cookies publicitaires.',
+      'Le formulaire de contact collecte votre nom, votre e-mail et la description de votre projet. Ces informations me sont transmises par e-mail (service Resend) et ne servent qu’à vous répondre. Elles ne sont ni revendues ni utilisées à des fins publicitaires.',
       'Une mesure d’audience anonyme (Vercel Analytics et Speed Insights) est utilisée pour améliorer le site. Elle n’utilise pas de cookies et ne permet pas de vous identifier.',
       `Si vous me contactez par e-mail ou WhatsApp, vos informations servent uniquement à répondre à votre demande. Vous pouvez demander leur suppression à ${siteContact.email}.`,
     ],

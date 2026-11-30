@@ -81,12 +81,12 @@ function HorizontalTrack({ projects }: { projects: Project[] }) {
       <div className="projects-section sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <motion.div ref={trackRef} style={{ x }} className="flex w-max items-center gap-[6vw] pl-[8vw] pr-[8vw] will-change-transform">
           <div className="flex w-[min(34vw,460px)] shrink-0 flex-col gap-8">
-            <SectionLabel index="02">Projets récents</SectionLabel>
+            <SectionLabel index="03">Projets récents</SectionLabel>
             <h2 className="font-serif text-h2 text-balance">
               <RevealWords text="Des projets pensés pour avoir un" />{' '}
               <em><RevealWords text="impact." startIndex={6} /></em>
             </h2>
-            <p className="max-w-sm leading-relaxed text-text-primary/75">Faites défiler : chaque produit a été conçu, développé et mis en production de bout en bout.</p>
+            <p className="max-w-sm leading-relaxed text-text-primary/75">Sept produits livrés, dont un vendu. Chacun conçu, développé et mis en production de bout en bout.</p>
           </div>
           {projects.map((project, index) => (
             <ProjectPanel key={project.slug} project={project} index={index} progress={smooth} total={projects.length} />
@@ -116,7 +116,7 @@ function StackedProjects({ projects, className = '' }: { projects: Project[]; cl
   return (
     <section aria-label="Projets récents" className={`projects-section relative overflow-hidden section-spacing-sm ${className}`}>
       <div className="container-portfolio relative z-10">
-        <SectionLabel index="02">Projets récents</SectionLabel>
+        <SectionLabel index="03">Projets récents</SectionLabel>
         <h2 className="mt-8 max-w-3xl font-serif text-h2-sm text-balance">
           <RevealWords text="Des projets pensés pour avoir un" /> <em><RevealWords text="impact." startIndex={6} /></em>
         </h2>

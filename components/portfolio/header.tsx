@@ -59,6 +59,10 @@ export function Header() {
             )
           })}
         </nav>
+        <Link href="/contact#formulaire" className="group hidden items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-nav uppercase text-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_10px_30px_rgba(230,87,42,0.35)] lg:inline-flex">
+          Parlons-en
+          <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:rotate-45">↗</span>
+        </Link>
         <button aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open} onClick={() => setOpen(!open)} className="relative z-10 grid size-11 place-items-center rounded-full border border-white/20 lg:hidden">
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
@@ -84,6 +88,9 @@ export function Header() {
               </div>
             ))}
           </nav>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.65 } }} exit={{ opacity: 0 }} className="mt-12">
+            <Link href="/contact#formulaire" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-4 font-mono text-nav uppercase text-primary">Démarrer un projet ↗</Link>
+          </motion.div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.7 } }} exit={{ opacity: 0 }} className="absolute bottom-10 left-8 font-mono text-label uppercase text-secondary">Abidjan · Côte d&apos;Ivoire</motion.p>
         </motion.div>
       )}
