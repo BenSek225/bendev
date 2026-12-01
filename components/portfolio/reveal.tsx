@@ -55,23 +55,26 @@ export function ImageReveal({ children, className = '', delay = 0 }: { children:
   const inView = useInView(ref, { once: true, margin: '-100px' })
   const reduce = useReducedMotion()
   if (reduce) return <div className={className}>{children}</div>
+  // the observer watches an unclipped wrapper: a fully clipped element has no visible
+  // area, so on some screens it was never reported as in view and stayed hidden
   return (
-    <motion.div
-      ref={ref}
-      className={`overflow-hidden ${className}`}
-      initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-      animate={inView ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
-      transition={{ delay, duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-    >
+    <div ref={ref} className={className}>
       <motion.div
-        className="h-full w-full"
-        initial={{ scale: 1.25 }}
-        animate={inView ? { scale: 1 } : undefined}
-        transition={{ delay, duration: 1.6, ease: EASE }}
+        className="h-full w-full overflow-hidden"
+        initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+        animate={inView ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+        transition={{ delay, duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
       >
-        {children}
+        <motion.div
+          className="h-full w-full"
+          initial={{ scale: 1.25 }}
+          animate={inView ? { scale: 1 } : undefined}
+          transition={{ delay, duration: 1.6, ease: EASE }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
