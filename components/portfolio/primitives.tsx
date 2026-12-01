@@ -1,12 +1,20 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/link'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useInView } from 'framer-motion'
 import { MagneticButton } from '@/components/portfolio/ambient-effects'
 import { useRef, useState, useEffect } from 'react'
 
-export function SectionLabel({ children, index = '01' }: { children: React.ReactNode; index?: string }) { return <div className="flex items-center gap-3 font-mono text-label uppercase text-accent"><span>({index})</span><span>{children}</span></div> }
+export function SectionLabel({ children, index = '01' }: { children: React.ReactNode; index?: string }) {
+  return (
+    <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} className="flex items-center gap-3 font-mono text-label uppercase text-accent">
+      <motion.span aria-hidden="true" className="h-px w-8 origin-left bg-accent" variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } } }} />
+      <motion.span variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0, transition: { delay: 0.3, duration: 0.6 } } }}>({index})</motion.span>
+      <motion.span variants={{ hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0, transition: { delay: 0.4, duration: 0.6 } } }}>{children}</motion.span>
+    </motion.div>
+  )
+}
 
 export function CTAButton({ label, href, variant = 'primary' }: { label: string; href: string; variant?: 'primary' | 'outline' }) {
   if (variant === 'outline') return <Link href={href} className="cursor-hover-target group inline-flex items-center rounded-full border border-white/20 px-5 py-3 font-mono text-nav uppercase transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-text-primary hover:shadow-[0_10px_30px_rgba(230,87,42,0.25)]">{label}<ArrowUpRight aria-hidden="true" size={16} className="ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>

@@ -1,8 +1,19 @@
+import type { Locale } from '@/i18n/config'
+import { projectsEn } from './projects.en'
+
 export interface Project {
   slug: string
   title: string
   category: 'Web' | 'Mobile'
-  year: number
+  year: string
+  /** Accroche courte pour les cartes (accueil, liste) */
+  teaser: string
+  /** Étiquette secteur affichée sur les cartes */
+  badge: string
+  /** Image verticale utilisée sur l'accueil */
+  featuredImage?: string
+  /** Mis en avant sur l'accueil */
+  featured?: boolean
   shortDescription: string
   role?: string
   about: string
@@ -19,14 +30,20 @@ export interface Project {
   gallery?: { src: string; alt: string }[]
   cover?: string
   personalizations?: 'editorial' | 'entrepreneur' | 'dual-interface' | 'qr-focus'
+  /** Projet vendu à un tiers */
+  sold?: boolean
 }
 
 export const projects: Record<string, Project> = {
   'la-maison-arlett': {
     slug: 'la-maison-arlett',
+    teaser: "Site vitrine et e-commerce pour une marque de vêtement premium basée à Abidjan.",
+    badge: "E-commerce premium",
+    featuredImage: '/portfolio/project-arlett.webp',
+    featured: true,
     title: 'La Maison Arlett',
     category: 'Web',
-    year: 2026,
+    year: '2026',
     shortDescription: 'Mini-ERP Fashion & E-commerce Premium - Système complet de gestion retail et mode pour une maison ivoirienne établie depuis plus de 7 ans.',
     role: 'Lead Full-Stack Developer',
     about: 'Arlett Abidjan n\'est pas un simple site e-commerce. C\'est l\'infrastructure digitale complète d\'une maison de mode ivoirienne : un Mini-ERP centralisé qui unifie la vente en ligne, l\'atelier Sur-mesure et la gestion interne des opérations physiques. Conçu pour la montée en gamme, la structuration et l\'ouverture internationale depuis Abidjan vers le monde. La plateforme incarne l\'élégance, la confiance et le désir, avec chaque interaction pensée pour inspirer et offrir une expérience à la hauteur des standards du luxe accessible.',
@@ -34,7 +51,7 @@ export const projects: Record<string, Project> = {
       'E-commerce B2C : Catalogue prêt-à-porter avec fiches détaillées, panier, tunnel de commande 3 étapes (Adresse CI/International, Expédition, Paiement)',
       'Guest Checkout : Commande sans compte via session anonyme Supabase, liaison automatique à l\'inscription',
       'Paiements : Mobile Money (Orange, MTN, Moov, Wave via PaiementPro), Paiement en boutique',
-      'Livraison 3 zones : Abidjan 2 000 FCFA, CI hors Abidjan 4 000 FCFA, International 35 000 FCFA, Retrait Atelier gratuit (Donnée à mettre à jour)' ,
+      'Livraison 3 zones : Abidjan 2 000 FCFA, CI hors Abidjan 4 000 FCFA, International 35 000 FCFA, Retrait Atelier gratuit',
       'Sur-mesure & Couture : Formulaire mensurations, devis en ligne, jalons de production, assignation couturier',
       'Dashboard Admin complet : KPIs temps réel, graphiques CA (Recharts), gestion produits/stock/commandes/utilisateurs, Point de Vente physique (POS), Finance, Messages, Notifications Realtime',
       'Dashboard Employé : POS boutique, gestion commandes assignées, consultation stock avec alertes, signalement rupture',
@@ -97,21 +114,25 @@ export const projects: Record<string, Project> = {
       'Vercel',
     ],
     gallery: [
-      { src: '/portfolio/arlett/home.png', alt: 'Page d\'accueil La Maison Arlett - Hero premium' },
-      { src: '/portfolio/arlett/shop.png', alt: 'Catalogue boutique avec filtres' },
-      { src: '/portfolio/arlett/product.png', alt: 'Fiche produit détaillée avec variantes' },
-      { src: '/portfolio/arlett/checkout.png', alt: 'Tunnel de commande 3 étapes' },
-      { src: '/portfolio/arlett/dashboard-admin.png', alt: 'Dashboard Admin - KPIs et graphiques' },
-      { src: '/portfolio/arlett/dashboard-employ.png', alt: 'Dashboard Employé - POS et stock' },
+      { src: '/portfolio/arlett/home.webp', alt: 'Page d\'accueil La Maison Arlett - Hero premium' },
+      { src: '/portfolio/arlett/shop.webp', alt: 'Catalogue boutique avec filtres' },
+      { src: '/portfolio/arlett/product.webp', alt: 'Fiche produit détaillée avec variantes' },
+      { src: '/portfolio/arlett/checkout.webp', alt: 'Tunnel de commande 3 étapes' },
+      { src: '/portfolio/arlett/dashboard-admin.webp', alt: 'Dashboard Admin - KPIs et graphiques' },
+      { src: '/portfolio/arlett/dashboard-employ.webp', alt: 'Dashboard Employé - POS et stock' },
     ],
-    cover: '/portfolio/cover-arlett.png',
+    cover: '/portfolio/cover-arlett.webp',
     personalizations: 'editorial',
   },
   'ayi-premium': {
     slug: 'ayi-premium',
+    teaser: "Plateforme de commande et livraison d'attiéké à Abidjan, cofondée en tant que CTO.",
+    badge: "Livraison",
+    featuredImage: '/portfolio/project-ayi.webp',
+    featured: true,
     title: 'Ayi Premium',
     category: 'Web',
-    year: 2025-2026,
+    year: '2025–2026',
     shortDescription: "Plateforme foodtech e-commerce de commande et livraison d'attiéké premium par pré-commande groupée à Abidjan.",
     role: 'Cofondateur & CTO',
     about: 'Ayi Premium est une startup foodtech que j\'ai cofondée en tant que CTO, spécialisée dans la vente d\'attiéké premium à Abidjan, Côte d\'Ivoire. La plateforme gère des pré-commandes groupées avec un système multi-rôles (clients, ambassadeurs, livreurs, admins) et un système de tombola intégré. Je pilote l\'ensemble de l\'architecture technique, du développement à la production, en collaboration avec une équipe de développeurs.',
@@ -176,20 +197,22 @@ export const projects: Record<string, Project> = {
       'Scripts Node.js (audit, migrations, diagnostics)',
     ],
     gallery: [
-      { src: '/portfolio/ayi/home.png', alt: 'Page d\'accueil Ayi Premium - Attiéké authentique' },
-      { src: '/portfolio/ayi/products.png', alt: 'Catalogue produits avec fenêtres de commande' },
-      { src: '/portfolio/ayi/ambassador.png', alt: 'Espace ambassadeur - Dashboard et commissions' },
-      { src: '/portfolio/ayi/mode-d-emploi.png', alt: 'Description et vidéo explicative' },
-      { src: '/portfolio/ayi/panier.png', alt: 'Affichage du panier' },
+      { src: '/portfolio/ayi/home.webp', alt: 'Page d\'accueil Ayi Premium - Attiéké authentique' },
+      { src: '/portfolio/ayi/products.webp', alt: 'Catalogue produits avec fenêtres de commande' },
+      { src: '/portfolio/ayi/ambassador.webp', alt: 'Espace ambassadeur - Dashboard et commissions' },
+      { src: '/portfolio/ayi/mode-d-emploi.webp', alt: 'Description et vidéo explicative' },
+      { src: '/portfolio/ayi/panier.webp', alt: 'Affichage du panier' },
     ],
-    cover: '/portfolio/cover-ayi.png',
+    cover: '/portfolio/cover-ayi.webp',
     personalizations: 'entrepreneur',
   },
   'locat-mobile': {
     slug: 'locat-mobile',
+    teaser: "Application de gestion locative pour propriétaires et locataires en Côte d’Ivoire.",
+    badge: "Gestion locative",
     title: 'Locat Mobile',
     category: 'Mobile',
-    year: 2025,
+    year: '2025',
     shortDescription: 'Application mobile complète de gestion locative pour la Côte d\'Ivoire. Solution moderne pour révolutionner la gestion immobilière avec gérants et locataires.',
     role: 'Créateur & Fondateur',
     about: 'Locat Mobile est une application React Native (Expo) que j\'ai créée et fondée pour digitaliser la gestion locative en Côte d\'Ivoire. La plateforme connecte gérants immobiliers et locataires dans une solution complète : gestion de structures/logements/contrats, validation de paiements Mobile Money, génération automatique de quittances PDF, rappels automatisés et module de commissions. L\'application remplace le travail de l\'agent immobilier traditionnel (7-12% par loyer) en automatisant la gestion pour seulement 3-5% de commission.',
@@ -254,22 +277,26 @@ export const projects: Record<string, Project> = {
       'Service Layer Architecture',
     ],
     gallery: [
-      { src: '/portfolio/locat/home-locataire.png', alt: 'Écran d\'accueil locataire - Statut loyer temps réel' },
-      { src: '/portfolio/locat/historique&profil.png', alt: 'Historique et profil locataire' },
-      { src: '/portfolio/locat/auth.png', alt: 'Authentification, login et register' },
-      { src: '/portfolio/locat/dashboard-gerant.png', alt: 'Dashboard gérant - Stats et KPIs' },
-      { src: '/portfolio/locat/paiement&locataire.png', alt: 'Interface affichage des locataire et paiement reçu Mobile Money, wave, ect' },
-      { src: '/portfolio/locat/rapport.png', alt: 'Module rapports PDF - Portée × Période' },
-      { src: '/portfolio/locat/structure.png', alt: 'page de gestion des structures et details de structure' },
+      { src: '/portfolio/locat/home-locataire.webp', alt: 'Écran d\'accueil locataire - Statut loyer temps réel' },
+      { src: '/portfolio/locat/historique&profil.webp', alt: 'Historique et profil locataire' },
+      { src: '/portfolio/locat/auth.webp', alt: 'Authentification, login et register' },
+      { src: '/portfolio/locat/dashboard-gerant.webp', alt: 'Dashboard gérant - Stats et KPIs' },
+      { src: '/portfolio/locat/paiement&locataire.webp', alt: 'Interface affichage des locataire et paiement reçu Mobile Money, wave, ect' },
+      { src: '/portfolio/locat/rapport.webp', alt: 'Module rapports PDF - Portée × Période' },
+      { src: '/portfolio/locat/structure.webp', alt: 'page de gestion des structures et details de structure' },
     ],
-    cover: '/portfolio/cover-locat.png',
+    cover: '/portfolio/cover-locat.webp',
     personalizations: 'dual-interface',
   },
   'tontine-plus': {
     slug: 'tontine-plus',
+    teaser: "App mobile pour digitaliser et sécuriser les tontines en Côte d’Ivoire.",
+    badge: "Fintech",
+    featuredImage: '/portfolio/project-tontine.webp',
+    featured: true,
     title: 'Tontine+',
     category: 'Mobile',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Application mobile pour digitaliser, sécuriser et faciliter la pratique des tontines en Côte d\'Ivoire — de l\'épargne communautaire informelle au système bancaire structuré.',
     role: 'Créateur & Lead Developer',
     about: 'Tontine+ est un projet de grande envergure né sur les bancs de l\'université en travail de groupe, mais devenu un projet personnel auquel j\'ai consacré des centaines d\'heures pour le finaliser et perfectionner mes compétences en développement mobile. Une tontine est une forme d\'épargne communautaire très répandue en Côte d\'Ivoire : un groupe de personnes verse régulièrement une somme fixe dans une cagnotte, et à tour de rôle, chaque membre reçoit la somme totale. Traditionnellement gérée de manière informelle (papier, mémoire), cette pratique souffre parfois d\'un manque de crédibilité et d\'incidents fâcheux. Tontine+ apporte la solution : une application mobile qui organise, sécurise et garantit la fiabilité des tontines grâce à l\'intégration bancaire et Mobile Money, tout en respectant la culture d\'épargne locale.',
@@ -333,21 +360,23 @@ export const projects: Record<string, Project> = {
       'Expo Linear Gradient',
     ],
     gallery: [
-      { src: '/portfolio/tontine/onboarding.png', alt: 'Onboarding - Explication tontines et intégration bancaire' },
-      { src: '/portfolio/tontine/onboarding2.png', alt: 'Onboarding2 - Explication tontines et intégration bancaire' },
-      { src: '/portfolio/tontine/onboarding3.png', alt: 'Onboarding3 - Explication tontines et intégration bancaire' },
-      { src: '/portfolio/tontine/register.png', alt: 'Page d\'inscription' },
-      { src: '/portfolio/tontine/dashboard-tontinier.png', alt: 'Dashboard Tontinier - Gestion groupes et membres' },
-      { src: '/portfolio/tontine/transactions.png', alt: 'Interface toutes les transactions' },
+      { src: '/portfolio/tontine/onboarding.webp', alt: 'Onboarding - Explication tontines et intégration bancaire' },
+      { src: '/portfolio/tontine/onboarding2.webp', alt: 'Onboarding2 - Explication tontines et intégration bancaire' },
+      { src: '/portfolio/tontine/onboarding3.webp', alt: 'Onboarding3 - Explication tontines et intégration bancaire' },
+      { src: '/portfolio/tontine/register.webp', alt: 'Page d\'inscription' },
+      { src: '/portfolio/tontine/dashboard-tontinier.webp', alt: 'Dashboard Tontinier - Gestion groupes et membres' },
+      { src: '/portfolio/tontine/transactions.webp', alt: 'Interface toutes les transactions' },
     ],
-    cover: '/portfolio/cover-tontine.png',
+    cover: '/portfolio/cover-tontine.webp',
     personalizations: 'qr-focus',
   },
   'volaille-du-belier': {
     slug: 'volaille-du-belier',
+    teaser: "Marketplace e-commerce et gestion complète pour la vente de produits avicoles, 5 interfaces.",
+    badge: "Marketplace",
     title: 'Volaille du Bélier',
     category: 'Web',
-    year: 2025-2026,
+    year: '2025–2026',
     shortDescription: 'Plateforme e-commerce complète et écosystème multi-rôles pour digitaliser la chaîne de valeur avicole en Côte d\'Ivoire — MVP production-ready avec 5 interfaces intégrées.',
     role: 'Lead Full-Stack Developer',
     about: 'Volaille du Bélier est une solution digitale complète qui transforme la chaîne de valeur avicole en Côte d\'Ivoire. La plateforme connecte clients, boutiques, franchises, usines et administrateurs dans un écosystème intégré de marketplace, gestion de stocks, logistique et paiements. En tant que Lead Full-Stack Developer, j\'ai conçu et développé ce MVP production-ready sur 6 mois de développement intensif : 289 fichiers TypeScript, 75 composants React, 39 hooks optimisés avec React Query, 59 pages fonctionnelles et 28 scripts SQL. L\'architecture modulaire et les optimisations poussées (cache intelligent, optimistic updates) ont permis des gains de performance de 70-85% avec 80-90% moins de requêtes API.',
@@ -394,7 +423,7 @@ export const projects: Record<string, Project> = {
     details: {
       duration: '6-7 mois (développement intensif, MVP production-ready)',
       client: 'Agro4Life',
-      siteUrl: 'https://agro4life-web.vercel.app',
+      siteUrl: 'agro4life-web.vercel.app',
     },
     technologies: [
       'Next.js 16.0.7 (App Router)',
@@ -419,21 +448,23 @@ export const projects: Record<string, Project> = {
       'Vercel',
     ],
     gallery: [
-      { src: '/portfolio/volaille/marketplace.png', alt: 'Marketplace clients - Catalogue avec filtres et tri' },
-      { src: '/portfolio/volaille/panier.png', alt: 'Panier intelligent - Validation stock temps réel' },
-      { src: '/portfolio/volaille/dashboard-boutique.png', alt: 'Dashboard Boutique - KPIs et activité' },
-      { src: '/portfolio/volaille/stocks.png', alt: 'Gestion stocks - Alertes et réapprovisionnement' },
-      { src: '/portfolio/volaille/dashboard-usine.png', alt: 'Dashboard Usine - Production et commandes' },
-      { src: '/portfolio/volaille/admin.png', alt: 'Super Admin - Orchestration globale' },
+      { src: '/portfolio/volaille/marketplace.webp', alt: 'Marketplace clients - Catalogue avec filtres et tri' },
+      { src: '/portfolio/volaille/panier.webp', alt: 'Panier intelligent - Validation stock temps réel' },
+      { src: '/portfolio/volaille/dashboard-boutique.webp', alt: 'Dashboard Boutique - KPIs et activité' },
+      { src: '/portfolio/volaille/stocks.webp', alt: 'Gestion stocks - Alertes et réapprovisionnement' },
+      { src: '/portfolio/volaille/dashboard-usine.webp', alt: 'Dashboard Usine - Production et commandes' },
+      { src: '/portfolio/volaille/admin.webp', alt: 'Super Admin - Orchestration globale' },
     ],
-    cover: '/portfolio/cover-volaille.png',
+    cover: '/portfolio/cover-volaille.webp',
     personalizations: 'editorial',
   },
   'repertoire-plus': {
     slug: 'repertoire-plus',
+    teaser: "Plateforme SaaS de communication SMS et campagnes marketing pour régions à accès internet limité.",
+    badge: "SaaS & SMS",
     title: 'Répertoire+',
     category: 'Web',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Plateforme SaaS centralisée de communication SMS et campagnes marketing pour régions à accès internet limité — conçue pour l\'impact social avec scalabilité et accessibilité.',
     role: 'Lead Full-Stack Developer & System Designer',
     about: 'Répertoire+ est une plateforme web centralisée créée pour optimiser et moderniser les services de communication basés sur SMS, particulièrement dans les régions où l\'accès internet est limité mais l\'utilisation du téléphone mobile est omniprésente. En tant que Lead Full-Stack Developer et System Designer, j\'ai conçu l\'architecture système et développé une solution unifiée qui combine la gestion de contacts, l\'envoi de SMS en masse, les abonnements aux services, les paiements électroniques et les rapports détaillés dans une seule interface accessible. La plateforme a été conçue avec un fort accent sur l\'accessibilité, la scalabilité et l\'impact social, permettant aux entreprises, institutions et organisations de livrer des alertes, notifications, rappels et informations efficacement via SMS. Ce projet démontre ma capacité à concevoir des solutions numériques du monde réel, structurer des systèmes complexes et construire des plateformes adaptées aux contraintes des marchés locaux et émergents.',
@@ -476,7 +507,7 @@ export const projects: Record<string, Project> = {
     details: {
       duration: '2 mois',
       client: 'Projet personnel (Impact social)',
-      siteUrl: 'https://repertoire-plus.firebaseapp.com',
+      siteUrl: 'repertoire-plus.firebaseapp.com',
     },
     technologies: [
       'React 18',
@@ -496,21 +527,23 @@ export const projects: Record<string, Project> = {
       'Webhooks',
     ],
     gallery: [
-      { src: '/portfolio/repertoire/dashboard.png', alt: 'Dashboard principal - Analytics et campagnes' },
-      { src: '/portfolio/repertoire/home.png', alt: 'Page home - page d\'acceuil' },
-      { src: '/portfolio/repertoire/contacts.png', alt: 'Gestion contacts - Import/export en masse' },
-      { src: '/portfolio/repertoire/presentation.png', alt: 'Présentations' },
-      { src: '/portfolio/repertoire/plan.png', alt: 'Gestion plan de souscription - 6 paliers' },
-      { src: '/portfolio/repertoire/faqs.png', alt: 'Faqs - Question fréquentes' },
+      { src: '/portfolio/repertoire/dashboard.webp', alt: 'Dashboard principal - Analytics et campagnes' },
+      { src: '/portfolio/repertoire/home.webp', alt: 'Page home - page d\'acceuil' },
+      { src: '/portfolio/repertoire/contacts.webp', alt: 'Gestion contacts - Import/export en masse' },
+      { src: '/portfolio/repertoire/presentation.webp', alt: 'Présentations' },
+      { src: '/portfolio/repertoire/plan.webp', alt: 'Gestion plan de souscription - 6 paliers' },
+      { src: '/portfolio/repertoire/faqs.webp', alt: 'Faqs - Question fréquentes' },
     ],
-    cover: '/portfolio/cover-repertoire.png',
+    cover: '/portfolio/cover-repertoire.webp',
     personalizations: 'editorial',
   },
   'oba-lii': {
     slug: 'oba-lii',
+    teaser: "App mobile de commande et livraison de repas avec suivi temps réel.",
+    badge: "Food delivery",
     title: 'Ôba-lii',
     category: 'Mobile',
-    year: 2024,
+    year: '2024',
     shortDescription: 'Application mobile cross-platform complète de commande et livraison de repas avec suivi GPS temps réel, paiements sécurisés et trois interfaces (Client, Livreur, Restaurant) — Projet personnel vendu avec succès.',
     role: 'Full-Stack Mobile Developer',
     about: 'Ôba-lii est une application mobile cross-platform complète conçue pour simplifier la commande de repas auprès de restaurants locaux et de traiteurs. L\'application se concentre sur la vitesse, la convivialité, la sécurité et le suivi des commandes en temps réel, offrant une expérience fluide de la sélection des repas à la livraison. En tant que Full-Stack Mobile Developer, j\'ai développé un écosystème complet avec trois interfaces distinctes : l\'interface client pour naviguer dans les menus, ajouter au panier et suivre les commandes, l\'interface livreur pour gérer les livraisons et optimiser les trajets avec Google Maps, et l\'interface restaurant pour gérer les commandes entrantes, les stocks de menu et les notifications en temps réel. L\'objectif d\'Ôba-lii est de fournir une solution numérique fiable et intuitive pour les petits commerces alimentaires locaux, tout en garantissant que les clients peuvent commander facilement, de manière sécurisée et efficace. Le projet démontre une expertise forte en développement mobile cross-platform, systèmes temps réel, intégration de paiements sécurisés, géolocalisation en temps réel et conception centrée sur l\'utilisateur adaptée à plusieurs rôles.',
@@ -577,22 +610,58 @@ export const projects: Record<string, Project> = {
       'Formik + Yup',
     ],
     gallery: [
-      { src: '/portfolio/oba/home.png', alt: 'Home Client - Navigation restaurants' },
-      { src: '/portfolio/oba/menu.png', alt: 'Menu Restaurant - Plats détaillés' },
-      { src: '/portfolio/oba/orders.png', alt: ' Commandes ' },
-      { src: '/portfolio/oba/panier.png', alt: 'Panier Intelligent - Calcul automatique' },
-      { src: '/portfolio/oba/resto.png', alt: 'Interface Restaurant - Gestion commandes' },
-      { src: '/portfolio/oba/tracking.png', alt: 'Tracking Géolocalisation - Suivi temps réel' },
+      { src: '/portfolio/oba/home.webp', alt: 'Home Client - Navigation restaurants' },
+      { src: '/portfolio/oba/menu.webp', alt: 'Menu Restaurant - Plats détaillés' },
+      { src: '/portfolio/oba/orders.webp', alt: ' Commandes ' },
+      { src: '/portfolio/oba/panier.webp', alt: 'Panier Intelligent - Calcul automatique' },
+      { src: '/portfolio/oba/resto.webp', alt: 'Interface Restaurant - Gestion commandes' },
+      { src: '/portfolio/oba/tracking.webp', alt: 'Tracking Géolocalisation - Suivi temps réel' },
     ],
-    cover: '/portfolio/cover-oba.png',
+    cover: '/portfolio/cover-oba.webp',
     personalizations: 'dual-interface',
+    sold: true,
   },
 }
 
-export function getProject(slug: string): Project | null {
-  return projects[slug] || null
+const baseProjects = projects
+
+/** Retourne le projet dans la langue demandée (le français est la source). */
+export function localizeProject(project: Project, locale: Locale): Project {
+  if (locale === 'fr') return project
+  const t = projectsEn[project.slug]
+  if (!t) return project
+  return {
+    ...project,
+    teaser: t.teaser,
+    badge: t.badge,
+    shortDescription: t.shortDescription,
+    role: t.role ?? project.role,
+    about: t.about,
+    features: t.features,
+    challenges: t.challenges,
+    stats: project.stats?.map((stat, i) => ({ ...stat, label: t.stats?.[i] ?? stat.label })),
+    details: { ...project.details, duration: t.details.duration, client: t.details.client },
+    gallery: project.gallery?.map((img, i) => ({ ...img, alt: t.galleryAlts?.[i] ?? img.alt })),
+  }
 }
 
+export function getProject(slug: string, locale: Locale = 'fr'): Project | null {
+  const project = baseProjects[slug]
+  return project ? localizeProject(project, locale) : null
+}
+
+export const projectList: Project[] = Object.values(baseProjects)
+
+export function getProjectList(locale: Locale = 'fr'): Project[] {
+  return projectList.map((p) => localizeProject(p, locale))
+}
+
+export function getFeaturedProjects(locale: Locale = 'fr'): Project[] {
+  return getProjectList(locale).filter((project) => project.featured)
+}
+
+export const featuredProjects: Project[] = projectList.filter((project) => project.featured)
+
 export function getAllProjectSlugs(): string[] {
-  return Object.keys(projects)
+  return Object.keys(baseProjects)
 }

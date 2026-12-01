@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'BenDev — Bienvenu Sekongo | Développeur Logiciel',
+    name: 'BenDev — Y. Bienvenu Sekongo, développeur web & mobile',
     short_name: 'BenDev',
-    description: 'Portfolio de Y. Bienvenu Sekongo, développeur fullstack spécialisé en React, Next.js et React Native. Basé à Abidjan, Côte d\'Ivoire. Création d\'applications web et mobiles performantes.',
+    description: 'Développeur web et mobile full-stack basé à Abidjan. Sites e-commerce avec Mobile Money, applications mobiles et outils métier.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
@@ -15,17 +15,8 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: 'ltr',
     categories: ['business', 'productivity', 'portfolio'],
     icons: [
-      {
-        src: '/icon.png',
-        sizes: 'any',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
-      {
-        src: '/apple-icon.png',
-        sizes: 'any',
-        type: 'image/png',
-      },
+      { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   }
 }
