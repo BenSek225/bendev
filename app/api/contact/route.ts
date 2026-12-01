@@ -28,7 +28,9 @@ const errors = {
  * Variables à définir sur Vercel :
  *   RESEND_API_KEY      clé API Resend
  *   CONTACT_TO_EMAIL    adresse qui reçoit les demandes
- *   CONTACT_FROM_EMAIL  expéditeur vérifié sur Resend, ex. "BenDev <contact@bendev.site>"
+ *   CONTACT_FROM_EMAIL  (facultatif) expéditeur technique de la notification. Par défaut,
+ *                       l’adresse de test de Resend, qui livre au propriétaire du compte Resend.
+ * Aucun e-mail n’est envoyé au visiteur : seul Ben reçoit la demande.
  */
 
 const recent = new Map<string, number[]>()
@@ -76,8 +78,8 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL
-  const from = process.env.CONTACT_FROM_EMAIL
-  if (!apiKey || !to || !from) {
+  const from = process.env.CONTACT_FROM_EMAIL || 'BenDev <onboarding@resend.dev>'
+  if (!apiKey || !to) {
     return NextResponse.json({ error: msg.disabled }, { status: 503 })
   }
 
